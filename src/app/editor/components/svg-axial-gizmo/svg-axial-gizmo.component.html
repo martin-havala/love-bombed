@@ -1,0 +1,84 @@
+<svg:g class="gizmo_outlined" role="figure">
+  <g [attr.transform]="gizmoTransformRotation">
+    <g class="axis" #axisGroup></g>
+
+    <path class="hover" [attr.d]="gizmoAttrD" />
+    <path class="base axis_line_stroke" [attr.d]="gizmoAttrD" />
+    <path class="base axis_line" [attr.d]="gizmoAttrD" />
+
+    <circle
+      #circleElement
+      class="root"
+      [ngClass]="{
+        base_filled: node.params.absolute,
+        base: !node.params.absolute
+      }"
+      [attr.r]="gizmoRadius"
+      (dblclick)="toggleAbsoluteAngle()"
+    />
+
+    <path
+      class="base arrow"
+      [ngClass]="{ rotating: rotating }"
+      [attr.d]="gizmoArrowD"
+      (mousedown)="rotateMouseDown()"
+      (dblclick)="updateAngles(0)"
+    />
+
+    <!-- rendered backwards, so stroke is anchored to an anchor -->
+    <line
+      class="base axis"
+      [attr.x1]="node.params.size - 3"
+      y1="0"
+      x2="0"
+      y2="0"
+    />
+
+    <path
+      class="base anchor"
+      d="M -2.5,-6 h 5 v 12 h -5 z"
+      [attr.transform]="'translate(' + node.params.size + ' 0)'"
+      (mousedown)="scalingMouseDown()"
+    />
+
+    <text x="7" y="-7">
+      {{ node.name }}
+    </text>
+
+    <!-- <text x="17" y="12">{{ tempAngle }} {{ parentAngle }}</text>
+    <text x="17" y="22">
+      {{ newParentAngle }}{{ node.params.absolute ? "!" : "" }}
+    </text> -->
+
+    <g
+      [attr.transform]="
+        'translate(' + (gizmoSize + childrenCountOffset) + ' 0)'
+      "
+    >
+      <ng-container *ngIf="node.children?.length">
+        <ng-container
+          *ngFor="
+            let child of node.children;
+            let i = index;
+            trackBy: trackByIndex
+          "
+        >
+          <g
+            app-svg-gizmo
+            *ngIf="node.children?.[(node?.children?.length||0 )- i - 1 || 0] as reversedChild;"
+            [node]="reversedChild"
+            (nodeChange)="
+              updateChildNode(
+                (node!.children!.length || 0) - i - 1 || 0,
+                $event
+              )
+            "
+            [zoom]="zoom"
+            [index]="(node.children?.length || 0) - i"
+            [parentAngle]="newParentAngle"
+          ></g>
+        </ng-container>
+      </ng-container>
+    </g>
+  </g>
+</svg:g>

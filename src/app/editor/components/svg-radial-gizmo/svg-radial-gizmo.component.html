@@ -1,0 +1,74 @@
+<svg:g class="gizmo_outlined" role="figure">
+  <svg:g [attr.transform]="gizmoTransformRotation">
+    <path class="hover" [attr.d]="gizmoAttrD" />
+    <path class="base axis_line_stroke" [attr.d]="gizmoAttrD" />
+    <path class="base axis_line" [attr.d]="gizmoAttrD" />
+
+    <path
+      class="base axis_line"
+      opacity="0.2"
+      [attr.d]="'M 0,0 L ' + node.params.size + ',0'"
+    />
+
+    <circle
+      #circleElement
+      class="root"
+      [ngClass]="{
+        base_filled: node.params.absolute,
+        base: !node.params.absolute
+      }"
+      [attr.r]="gizmoRadius"
+      (dblclick)="toggleAbsoluteAngle()"
+    />
+
+    <g class="anchor">
+      <circle
+        class="base anchor_render"
+        [ngClass]="{ scaling: scaling }"
+        [attr.r]="node.params.size"
+        vector-effect="non-scaling-stroke"
+      />
+      <circle
+        class="base anchor_hover"
+        [attr.r]="node.params.size"
+        (mousedown)="onMouseDown()"
+      />
+    </g>
+
+    <path
+      class="base arrow"
+      [ngClass]="{ rotating: rotating }"
+      [attr.d]="gizmoArrowD"
+      (mousedown)="rotateMouseDown()"
+      (dblclick)="updateAngles(0)"
+    />
+
+    <text x="7" y="-7">{{ node.name }}</text>
+
+    <!-- <text x="17" y="12">{{ tempAngle }} {{ parentAngle }}</text>
+    <text x="17" y="22">
+      {{ newParentAngle }}{{ node.params.absolute ? "!" : "" }}
+    </text> -->
+
+    <g [attr.transform]="'translate(' + node.params.size + ' 0)'">
+      <ng-container *ngIf="node.children?.length">
+        <ng-container *ngFor="let child of node.children; let i = index">
+          <g
+            app-svg-gizmo
+            *ngIf="node.children?.[(node?.children?.length||0 )- i - 1 || 0] as reversedChild"
+            [node]="reversedChild"
+            (nodeChange)="
+              updateChildNode(
+                (node!.children!.length || 0) - i - 1 || 0,
+                $event
+              )
+            "
+            [zoom]="zoom"
+            [index]="node.children?.length || 0 - i"
+            [parentAngle]="newParentAngle"
+          />
+        </ng-container>
+      </ng-container>
+    </g>
+  </svg:g>
+</svg:g>

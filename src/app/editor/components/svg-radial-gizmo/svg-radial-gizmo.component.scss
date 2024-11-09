@@ -1,0 +1,70 @@
+.hover {
+  stroke: transparent;
+  fill: transparent;
+  stroke-width: 6px;
+}
+
+.arrow:hover,
+.arrow.rotating,
+.anchor:hover,
+.anchor.scaling {
+  fill: var(--color-primary, #222);
+  cursor: pointer;
+}
+
+.axis_line,
+text {
+  fill: var(--color-primary, #222);
+  user-select: none;
+  font-size: 8pt;
+  pointer-events: none;
+}
+
+.base {
+  fill: transparent;
+  stroke-width: 1;
+  stroke: var(--color-primary, #222);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root {
+  fill: var(--mat-app-text-color);
+  &:hover {
+    fill: hsl(var(--accent-foreground, red));
+  }
+}
+
+.base_filled {
+  fill: var(--color-primary, #222);
+}
+
+.axis_line_stroke {
+  stroke: var(--mat-app-text-color);
+  stroke-width: 3;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.anchor {
+  .anchor_hover {
+    fill: none !important;
+    opacity: 0;
+    stroke-width: 10px;
+  }
+
+  .anchor_render {
+    pointer-events: none;
+    stroke-dasharray: 2, 4;
+    opacity: 0.4;
+    &.scaling {
+      opacity: 1;
+    }
+  }
+
+  &:hover {
+    .anchor_render {
+      opacity: 0.8;
+    }
+  }
+}

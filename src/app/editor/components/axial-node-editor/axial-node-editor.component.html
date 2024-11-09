@@ -1,0 +1,64 @@
+<div class="node-editor">
+  <div class="node">
+    <div class="field">
+      <mat-form-field class="example-full-width">
+        <mat-label>Name</mat-label>
+        <input
+          matInput
+          #name
+          name="name"
+          placeholder="name"
+          maxlength="25"
+          [(ngModel)]="node.name"
+          (ngModelChange)="nodeChange.emit(node)"
+      /></mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <div class="field">
+        <mat-form-field class="example-full-width">
+          <mat-label
+            >Angle
+            <mat-checkbox
+              matInput
+              [(ngModel)]="node.params.absolute"
+              name="absolute"
+              placeholder="absolute"
+              (ngModelChange)="nodeChange.emit(node)"
+            ></mat-checkbox>
+          </mat-label>
+          <input
+            matInput
+            #angle
+            type="number"
+            [(ngModel)]="node.params.angle"
+            name="angle"
+            placeholder="angle"
+            [min]="-360"
+            [max]="360"
+            (ngModelChange)="nodeChange.emit(node)"
+          />
+          <span matTextSuffix>°</span>
+        </mat-form-field>
+      </div>
+      <div class="field">
+        <mat-form-field class="example-full-width">
+          <mat-label>Length</mat-label>
+          <input
+            matInput
+            #radius
+            type="number"
+            [(ngModel)]="node.params.size"
+            name="length"
+            placeholder="length"
+            [step]="5"
+            [min]="0"
+            [max]="10000"
+            (ngModelChange)="nodeChange.emit(node)"
+          />
+          <span matTextSuffix>pt</span>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</div>

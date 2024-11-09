@@ -1,0 +1,52 @@
+<svg:g
+  class="gizmo_outlined"
+  role="figure"
+  [attr.transform]="
+    'translate(' + (nodeAsOrigin.x || 0) + ' ' + (nodeAsOrigin.y || 0) + ')'
+  "
+>
+  <ng-container *ngIf="node.type === 'axial'">
+    <g
+      app-svg-axial-gizmo
+      [node]="nodeAsAxial"
+      [zoom]="zoom"
+      [index]="index() || 0"
+      [parentAngle]="parentAngle"
+      (nodeChange)="nodeChange.emit(node)"
+    ></g>
+  </ng-container>
+
+  <ng-container *ngIf="node.type === 'radial'">
+    <g
+      app-svg-radial-gizmo
+      [node]="nodeAsRadial"
+      [zoom]="zoom"
+      [index]="index() || 0"
+      [parentAngle]="parentAngle"
+      (nodeChange)="nodeChange.emit(node)"
+    />
+  </ng-container>
+
+  <g *ngIf="nodeAsOrigin.isRoot">
+    <circle class="base_filled" r="4.5" />
+    <g
+      class="center hover"
+      [ngClass]="{ moving: moving }"
+      opacity="0"
+      [attr.transform]="
+        'translate(' +
+        (shiftedPosition.x || 0) +
+        ' ' +
+        (shiftedPosition.y || 0) +
+        ')'
+      "
+    >
+      <circle r="7" class="base" />
+      <circle r="15" fill="transparent" (mousedown)="moveMouseDown($event)" />
+      <path
+        class="base cross"
+        d="M 0,-15 l 0,3 M0,15 l0,-3 M -15,0 l 3,0 M15,0 l-3,0 M-2,-2L2,2M-2,2L2,-2"
+      />
+    </g>
+  </g>
+</svg:g>

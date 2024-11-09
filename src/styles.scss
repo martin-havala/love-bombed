@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+@use "./stylesm3-theme" as theme;
+
+@include mat.core();
+:root {
+  --color-primary: teal;
+  --color-string: orange;
+  --color-number: orangered;
+  --border-radius: 5px;
+}
+
+html {
+  @include mat.core-theme(theme.$dark-theme);
+  @include mat.all-component-themes(theme.$dark-theme);
+  @include mat.typography-hierarchy(theme.$dark-theme);
+  @include mat.core-color(theme.$dark-theme);
+  @include mat.system-level-typography(theme.$dark-theme);
+
+  @media screen and (prefers-color-scheme: light) {
+    @include mat.all-component-bases(theme.$light-theme);
+  }
+}

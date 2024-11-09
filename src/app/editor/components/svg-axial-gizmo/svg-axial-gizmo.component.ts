@@ -24,6 +24,7 @@ export class SvgAxialGizmoComponent {
 
   @Input() index = 0;
   @Input() parentAngle = 0;
+  @Input() parentChildrenCount = 0;
   @Input({ required: true }) zoom = 1;
 
   cdr = inject(ChangeDetectorRef);
@@ -37,7 +38,7 @@ export class SvgAxialGizmoComponent {
   gizmoSize = 10;
   gizmoAttrD = '';
   gizmoArrowD = '';
-  gizmoRadius = 20;
+  gizmoRadius = 10;
   childrenCountOffset = 0;
   tempAngle = 0;
   newParentAngle = 0;

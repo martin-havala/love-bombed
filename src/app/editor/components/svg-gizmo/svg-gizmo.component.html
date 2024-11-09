@@ -12,6 +12,7 @@
       [zoom]="zoom"
       [index]="index() || 0"
       [parentAngle]="parentAngle"
+      [parentChildrenCount]="parentChildrenCount"
       (nodeChange)="nodeChange.emit(node)"
     ></g>
   </ng-container>
@@ -23,6 +24,7 @@
       [zoom]="zoom"
       [index]="index() || 0"
       [parentAngle]="parentAngle"
+      [parentChildrenCount]="parentChildrenCount"
       (nodeChange)="nodeChange.emit(node)"
     />
   </ng-container>

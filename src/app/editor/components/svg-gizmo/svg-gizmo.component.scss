@@ -12,6 +12,8 @@
 }
 .base_filled {
   fill: var(--color-primary, #222);
+  stroke: var(--color-background, #fff);
+  stroke-width: 1;
 }
 
 .center.moving,

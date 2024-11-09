@@ -22,6 +22,7 @@ export class SvgRadialGizmoComponent {
 
   @Input() index = 0;
   @Input() parentAngle = 0;
+  @Input() parentChildrenCount = 0;
   @Input({ required: true }) zoom = 1;
 
   @ViewChild('circleElement') circleElement!: ElementRef<SVGElement>;

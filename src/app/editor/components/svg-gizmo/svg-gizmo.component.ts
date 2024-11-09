@@ -32,6 +32,7 @@ export class SvgGizmoComponent {
 
   @Input() zoom: number = 1;
   @Input() parentAngle: number = 1;
+  @Input() parentChildrenCount: number = 0;
   index = model<number>();
 
   get nodeAsOrigin() {

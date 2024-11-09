@@ -12,8 +12,9 @@ export type Gizmo<Type = GizmoType, Params = object, ItemParams = object> = {
   itemParams: ItemParams & {
     value?: string | (() => string);
   };
-  propertyKey?: string;
   name?: string;
+  fileKey?: string;
+  propertyKey?: string;
   children?: Gizmo<GizmoType>[];
   type: Type;
 };

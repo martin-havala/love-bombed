@@ -41,7 +41,7 @@
       (mousedown)="scalingMouseDown()"
     />
 
-    <text x="7" y="-7">
+    <text [attr.x]="4 + (parentChildrenCount || 1) * 4" y="-3">
       {{ node.name }}
     </text>
 
@@ -76,6 +76,7 @@
             [zoom]="zoom"
             [index]="(node.children?.length || 0) - i"
             [parentAngle]="newParentAngle"
+            [parentChildrenCount]="node.children?.length || 0"
           ></g>
         </ng-container>
       </ng-container>

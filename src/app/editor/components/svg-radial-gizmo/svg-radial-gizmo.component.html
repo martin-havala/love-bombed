@@ -43,7 +43,9 @@
       (dblclick)="updateAngles(0)"
     />
 
-    <text x="7" y="-7">{{ node.name }}</text>
+    <text [attr.x]="4 + (parentChildrenCount || 1) * 4" y="-3">
+      {{ node.name }}
+    </text>
 
     <!-- <text x="17" y="12">{{ tempAngle }} {{ parentAngle }}</text>
     <text x="17" y="22">

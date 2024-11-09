@@ -59,5 +59,45 @@
         </mat-form-field>
       </div>
     </div>
+
+    <div class="field">
+      <mat-form-field class="example-full-width">
+        <mat-label>File</mat-label>
+        <mat-select
+          name="fileKey"
+          placeholder="Source file"
+          [(ngModel)]="node.fileKey"
+          (ngModelChange)="nodeChange.emit(node)"
+        >
+          <mat-option
+            *ngFor="let file of fileColumns() | keyvalue"
+            [value]="file.key"
+          >
+            {{ file.key }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="field" *ngIf="node.fileKey">
+      <mat-form-field class="example-full-width">
+        <mat-label>Column</mat-label>
+        <mat-select
+          name="propertyKey"
+          placeholder="property-key"
+          [(ngModel)]="node.propertyKey"
+          (ngModelChange)="nodeChange.emit(node)"
+        >
+          <mat-option
+            *ngFor="let column of fileColumns()[node.fileKey || '']"
+            [value]="column.name"
+          >
+            {{ column.name }}
+          </mat-option>
+
+          >
+        </mat-select>
+      </mat-form-field>
+    </div>
   </div>
 </div>

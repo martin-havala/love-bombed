@@ -7,18 +7,20 @@ import {
   HostListener,
   inject,
   Input,
+  OnChanges,
   Output,
   ViewChild,
 } from '@angular/core';
 import { AxialGizmo, Gizmo, OriginGizmo } from '../../models/Gizmo';
 
 @Component({
-  selector: '[app-svg-axial-gizmo]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[app-svg-axial-gizmo]',
   templateUrl: './svg-axial-gizmo.component.html',
   styleUrl: './svg-axial-gizmo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SvgAxialGizmoComponent {
+export class SvgAxialGizmoComponent implements OnChanges {
   @Input({ required: true }) node!: AxialGizmo;
   @Output() nodeChange = new EventEmitter<Gizmo | OriginGizmo>();
 
@@ -145,9 +147,5 @@ export class SvgAxialGizmoComponent {
       this.node.children[index] = node as Gizmo;
     }
     this.nodeChange.emit(this.node as Gizmo | OriginGizmo);
-  }
-
-  trackByIndex(index: number) {
-    return index;
   }
 }

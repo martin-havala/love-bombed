@@ -11,94 +11,97 @@
           maxlength="25"
           [(ngModel)]="node.name"
           (ngModelChange)="nodeChange.emit(node)"
-      /></mat-form-field>
-    </div>
+        /></mat-form-field>
+      </div>
 
-    <div class="field-group">
-      <div class="field">
-        <mat-form-field class="example-full-width">
-          <mat-label
-            >Angle
-            <mat-checkbox
+      <div class="field-group">
+        <div class="field">
+          <mat-form-field class="example-full-width">
+            <mat-label
+              >Angle
+              <mat-checkbox
+                matInput
+                [(ngModel)]="node.params.absolute"
+                name="absolute"
+                placeholder="absolute"
+                (ngModelChange)="nodeChange.emit(node)"
+              ></mat-checkbox>
+            </mat-label>
+            <input
               matInput
-              [(ngModel)]="node.params.absolute"
-              name="absolute"
-              placeholder="absolute"
+              #angle
+              type="number"
+              [(ngModel)]="node.params.angle"
+              name="angle"
+              placeholder="angle"
+              [min]="-360"
+              [max]="360"
               (ngModelChange)="nodeChange.emit(node)"
-            ></mat-checkbox>
-          </mat-label>
-          <input
-            matInput
-            #angle
-            type="number"
-            [(ngModel)]="node.params.angle"
-            name="angle"
-            placeholder="angle"
-            [min]="-360"
-            [max]="360"
-            (ngModelChange)="nodeChange.emit(node)"
-          />
-          <span matTextSuffix>°</span>
-        </mat-form-field>
+              />
+            <span matTextSuffix>°</span>
+          </mat-form-field>
+        </div>
+        <div class="field">
+          <mat-form-field class="example-full-width">
+            <mat-label>Length</mat-label>
+            <input
+              matInput
+              #radius
+              type="number"
+              [(ngModel)]="node.params.size"
+              name="length"
+              placeholder="length"
+              [step]="5"
+              [min]="0"
+              [max]="10000"
+              (ngModelChange)="nodeChange.emit(node)"
+              />
+            <span matTextSuffix>pt</span>
+          </mat-form-field>
+        </div>
       </div>
+
       <div class="field">
         <mat-form-field class="example-full-width">
-          <mat-label>Length</mat-label>
-          <input
-            matInput
-            #radius
-            type="number"
-            [(ngModel)]="node.params.size"
-            name="length"
-            placeholder="length"
-            [step]="5"
-            [min]="0"
-            [max]="10000"
+          <mat-label>File</mat-label>
+          <mat-select
+            name="fileKey"
+            placeholder="Source file"
+            [(ngModel)]="node.fileKey"
             (ngModelChange)="nodeChange.emit(node)"
-          />
-          <span matTextSuffix>pt</span>
+            >
+            @for (file of fileColumns() | keyvalue; track file) {
+              <mat-option
+                [value]="file.key"
+                >
+                {{ file.key }}
+              </mat-option>
+            }
+          </mat-select>
         </mat-form-field>
       </div>
-    </div>
 
-    <div class="field">
-      <mat-form-field class="example-full-width">
-        <mat-label>File</mat-label>
-        <mat-select
-          name="fileKey"
-          placeholder="Source file"
-          [(ngModel)]="node.fileKey"
-          (ngModelChange)="nodeChange.emit(node)"
-        >
-          <mat-option
-            *ngFor="let file of fileColumns() | keyvalue"
-            [value]="file.key"
-          >
-            {{ file.key }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <div class="field" *ngIf="node.fileKey">
-      <mat-form-field class="example-full-width">
-        <mat-label>Column</mat-label>
-        <mat-select
-          name="propertyKey"
-          placeholder="property-key"
-          [(ngModel)]="node.propertyKey"
-          (ngModelChange)="nodeChange.emit(node)"
-        >
-          <mat-option
-            *ngFor="let column of fileColumns()[node.fileKey || '']"
-            [value]="column.name"
-          >
-            {{ column.name }}
-          </mat-option>
-
-          >
-        </mat-select>
-      </mat-form-field>
+      @if (node.fileKey) {
+        <div class="field">
+          <mat-form-field class="example-full-width">
+            <mat-label>Column</mat-label>
+            <mat-select
+              name="propertyKey"
+              placeholder="property-key"
+              [(ngModel)]="node.propertyKey"
+              (ngModelChange)="nodeChange.emit(node)"
+              >
+              @for (column of fileColumns()[node.fileKey || '']; track column) {
+                <mat-option
+                  [value]="column.name"
+                  >
+                  {{ column.name }}
+                </mat-option>
+              }
+              >
+            </mat-select>
+          </mat-form-field>
+        </div>
+      }
     </div>
   </div>
-</div>

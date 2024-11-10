@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({ name: 'extent', standalone: true })
 export class ExtentPipe implements PipeTransform {
-  transform(value?: number | number[], ...args: any[]): any {
+  transform(value?: number | number[]): string {
     if (!value) {
       return '';
     }
@@ -11,8 +11,7 @@ export class ExtentPipe implements PipeTransform {
         ? `${value} distinct value`
         : `${value} distinct values`;
     }
-    if (typeof value === 'object') {
-      return `${value[0]} - ${value[1]}`;
-    }
+    // eslint-disable-next-line no-irregular-whitespace
+    return `${value[0]} - ${value[1]}`;
   }
 }

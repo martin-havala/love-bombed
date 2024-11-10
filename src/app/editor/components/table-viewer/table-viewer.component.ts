@@ -1,13 +1,6 @@
 import { CdkTableModule } from '@angular/cdk/table';
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  Input,
-  ViewChild,
-} from '@angular/core';
+import { Component, computed, inject, Input, ViewChild } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -77,8 +70,10 @@ export class TableViewerComponent {
     }
     data.dataSource.data = data.dataSource.data.sort(
       (a, b) =>
-        ((a as any)[column] < (b as any)[column] ? -1 : 1) *
-        (this.sorting.asc ? 1 : -1)
+        ((a as Record<string, never>)[column] <
+        (b as Record<string, never>)[column]
+          ? -1
+          : 1) * (this.sorting.asc ? 1 : -1)
     );
   }
 }

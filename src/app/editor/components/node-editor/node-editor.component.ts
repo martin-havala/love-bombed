@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   EventEmitter,
@@ -19,32 +18,29 @@ import { RadialNodeEditorComponent } from '../radial-node-editor/radial-node-edi
 @Component({
   selector: 'app-node-editor',
   standalone: true,
-  imports: [CommonModule, AxialNodeEditorComponent, RadialNodeEditorComponent],
+  imports: [AxialNodeEditorComponent, RadialNodeEditorComponent],
   templateUrl: './node-editor.component.html',
   styleUrl: './node-editor.component.scss',
 
   encapsulation: ViewEncapsulation.None,
 })
 export class NodeEditorComponent {
-  node = model<OriginGizmo | Gizmo<any>>();
-  @Input() set nodeValue(value: Gizmo<any> | undefined) {
+  node = model<OriginGizmo | Gizmo>();
+  @Input() set nodeValue(value: Gizmo | undefined) {
     this.node.set(value);
   }
-  @Output() nodeValueChange = new EventEmitter<OriginGizmo | Gizmo<any>>();
+  @Output() nodeValueChange = new EventEmitter<OriginGizmo | Gizmo>();
 
-  updateChild(
-    child: Gizmo<any, {}, {}> | OriginGizmo | undefined,
-    index: number
-  ) {
+  updateChild(child: Gizmo | OriginGizmo | undefined, index: number) {
     const nodeValue = this.node();
     this.node.set({
       ...nodeValue,
       children: nodeValue?.children?.map((c, i) => (i === index ? child : c)),
-    } as Gizmo<any>);
+    } as Gizmo);
     this.nodeValueChange.emit(this.node());
   }
 
-  updateNode(value: Gizmo<any> | AxialGizmo | RadialGizmo) {
+  updateNode(value: Gizmo | AxialGizmo | RadialGizmo) {
     this.node.set({ ...value } as Gizmo);
     this.nodeValueChange.emit(this.node());
   }

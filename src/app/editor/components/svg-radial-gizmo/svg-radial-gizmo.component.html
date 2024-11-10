@@ -53,24 +53,21 @@
     </text> -->
 
     <g [attr.transform]="'translate(' + node.params.size + ' 0)'">
-      <ng-container *ngIf="node.children?.length">
-        <ng-container *ngFor="let child of node.children; let i = index">
-          <g
-            app-svg-gizmo
-            *ngIf="node.children?.[(node?.children?.length||0 )- i - 1 || 0] as reversedChild"
-            [node]="reversedChild"
-            (nodeChange)="
-              updateChildNode(
-                (node!.children!.length || 0) - i - 1 || 0,
-                $event
-              )
-            "
-            [zoom]="zoom"
-            [index]="node.children?.length || 0 - i"
-            [parentAngle]="newParentAngle"
-          />
-        </ng-container>
-      </ng-container>
+      @for (child of node.children; track $index;let i = $index) {
+      @if(node.children?.[(node .children?.length||0 )- i - 1 || 0] ; as
+      reversedChild) {
+
+      <g
+        app-svg-gizmo
+        [node]="reversedChild"
+        (nodeChange)="
+          updateChildNode((node!.children!.length || 0) - i - 1 || 0, $event)
+        "
+        [zoom]="zoom"
+        [index]="node.children?.length || 0 - i"
+        [parentAngle]="newParentAngle"
+      />
+      } }
     </g>
   </svg:g>
 </svg:g>

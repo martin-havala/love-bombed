@@ -1,4 +1,4 @@
-export type OriginGizmo = Gizmo<any, any, any> & {
+export type OriginGizmo = Gizmo & {
   x: number;
   y: number;
   isRoot: true;
@@ -7,33 +7,24 @@ export type OriginGizmo = Gizmo<any, any, any> & {
 
 export type GizmoType = 'axial' | 'radial' | 'grid';
 
-export type Gizmo<Type = GizmoType, Params = object, ItemParams = object> = {
+export interface Gizmo<Params = object> {
+  type: GizmoType;
   params: Params & { angle: number; size: number; absolute?: boolean };
-  itemParams: ItemParams & {
-    value?: string | (() => string);
-  };
   name?: string;
   fileKey?: string;
   propertyKey?: string;
-  children?: Gizmo<GizmoType>[];
-  type: Type;
-};
+  children?: Gizmo[];
+}
 
-export type AxialGizmo = Gizmo<
-  'axial',
-  {
-    uniform?: boolean;
-  }
->;
+export type AxialGizmo = Gizmo<{
+  uniform?: boolean;
+}>;
 
-export type RadialGizmo = Gizmo<'radial', {}, {}>;
+export type RadialGizmo = Gizmo;
 
-export type GridGizmo = Gizmo<
-  'grid',
-  {
-    rows?: number;
-    cols?: number;
-    rowsSpacing: number;
-    colsSpacing: number;
-  }
->;
+export type GridGizmo = Gizmo<{
+  rows?: number;
+  cols?: number;
+  rowsSpacing: number;
+  colsSpacing: number;
+}>;

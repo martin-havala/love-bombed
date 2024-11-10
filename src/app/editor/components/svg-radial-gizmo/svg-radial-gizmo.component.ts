@@ -5,18 +5,20 @@ import {
   EventEmitter,
   HostListener,
   Input,
+  OnChanges,
   Output,
   ViewChild,
 } from '@angular/core';
 import { Gizmo, OriginGizmo, RadialGizmo } from '../../models/Gizmo';
 
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: '[app-svg-radial-gizmo]',
   templateUrl: './svg-radial-gizmo.component.html',
   styleUrl: './svg-radial-gizmo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SvgRadialGizmoComponent {
+export class SvgRadialGizmoComponent implements OnChanges {
   @Input({ required: true }) node!: RadialGizmo;
   @Output() nodeChange = new EventEmitter();
 

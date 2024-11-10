@@ -3,8 +3,8 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
-import { AxialGizmo } from '../../models/Gizmo';
 import { MatSelectModule } from '@angular/material/select';
+import { AxialGizmo } from '../../models/Gizmo';
 import { FileService } from '../../services/file/file.service';
 
 @Component({

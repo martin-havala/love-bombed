@@ -1,28 +1,20 @@
-<div class="node-editor" *ngIf="node() as value">
+@if (node(); as value) {
+<div class="node-editor">
   <div class="node">
-    <ng-container *ngIf="value.type === 'axial'">
-      <app-axial-node-editor [node]="value" (nodeChange)="updateNode($event)" />
-    </ng-container>
-    <ng-container *ngIf="value.type === 'radial'">
-      <app-radial-node-editor
-        [node]="value"
-        (nodeChange)="updateNode($event)"
-      />
-    </ng-container>
+    @if (value.type === 'axial'; as axial) {
+    <app-axial-node-editor [node]="value" (nodeChange)="updateNode($event)" />
+    } @else if (value.type === 'radial') {
+    <app-radial-node-editor [node]="value" (nodeChange)="updateNode($event)" />
+    }
   </div>
 
   <div class="node-children">
-    <ng-container
-      *ngFor="
-        let child of value.children || [];
-        let i = index;
-        trackBy: trackByIndex
-      "
-    >
-      <app-node-editor
-        [nodeValue]="child"
-        (nodeChange)="updateChild($event, i)"
-      />
-    </ng-container>
+    @for ( child of value.children || []; track $index; let i = $index) {
+    <app-node-editor
+      [nodeValue]="child"
+      (nodeChange)="updateChild($event, i)"
+    />
+    }
   </div>
 </div>
+}

@@ -3,46 +3,48 @@
     <mat-card-title> Previewing file: {{ fileName }} </mat-card-title>
   </mat-card-header>
   <mat-card-content>
-    <ng-container *ngIf="data$() as data">
+    @if (data$(); as data) {
       <div class="table">
         <table mat-table [dataSource]="data.dataSource">
           <!--- Note that these columns can be defined in any order.
-        The actual rendered columns are set as a property on the row definition" -->
-          <ng-container
-            *ngFor="let column of data.columns"
-            [matColumnDef]="column.name"
-          >
-            <th
-              mat-header-cell
-              *matHeaderCellDef
-              (click)="sortData(column.name)"
-            >
-              <span class="header">
-                <div class="name">
-                  {{ column.name }}
-                  <span
-                    class="type"
-                    [ngClass]="column.type"
-                    [matTooltip]="column.type"
-                  >
-                    {{ column.type[0] }}
-                  </span>
-                  <div class="sort">
-                    <mat-icon *ngIf="column.name === sorting.column">{{
-                      sorting.asc ? "arrow_downward" : "arrow_upward"
-                    }}</mat-icon>
+          The actual rendered columns are set as a property on the row definition" -->
+          @for (column of data.columns; track column) {
+            <ng-container
+              [matColumnDef]="column.name"
+              >
+              <th
+                mat-header-cell
+                *matHeaderCellDef
+                (click)="sortData(column.name)"
+                >
+                <span class="header">
+                  <div class="name">
+                    {{ column.name }}
+                    <span
+                      class="type"
+                      [ngClass]="column.type"
+                      [matTooltip]="column.type"
+                      >
+                      {{ column.type[0] }}
+                    </span>
+                    <div class="sort">
+                      @if (column.name === sorting.column) {
+                        <mat-icon>{{
+                          sorting.asc ? "arrow_downward" : "arrow_upward"
+                        }}</mat-icon>
+                      }
+                    </div>
                   </div>
-                </div>
-                <small class="extent">
-                  {{ column.extent | extent }}
-                </small>
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let element">
-              {{ element[column.name] }}
-            </td>
-          </ng-container>
-
+                  <small class="extent">
+                    {{ column.extent | extent }}
+                  </small>
+                </span>
+              </th>
+              <td mat-cell *matCellDef="let element">
+                {{ element[column.name] }}
+              </td>
+            </ng-container>
+          }
           <tr
             mat-header-row
             class="header-row"
@@ -51,11 +53,11 @@
           <tr mat-row *matRowDef="let row; columns: data.columnsNames"></tr>
         </table>
       </div>
-    </ng-container>
+    }
     <mat-paginator
       [pageSizeOptions]="[10]"
       showFirstLastButtons
       aria-label="Select page of periodic elements"
-    />
+      />
   </mat-card-content>
 </mat-card>

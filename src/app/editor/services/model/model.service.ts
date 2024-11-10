@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Gizmo, OriginGizmo } from '../../models/Gizmo';
+import { OriginGizmo } from '../../models/Gizmo';
 
 @Injectable({
   providedIn: 'root',
@@ -54,17 +54,15 @@ export class ModelService {
       {
         name: '1',
         type: 'radial',
-        params: { angle: 15, size: 150, anglesize: 360 },
-        itemParams: {},
+        params: { angle: 15, size: 150 },
         children: [
           {
             name: '2',
             type: 'radial',
-            params: { angle: 0, size: 50, anglesize: 360 },
-            itemParams: {},
+            params: { angle: 0, size: 50 },
           },
         ],
       },
     ],
-  } as any);
+  } as OriginGizmo);
 }

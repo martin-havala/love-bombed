@@ -19,7 +19,7 @@ import { Gizmo, OriginGizmo } from '../../models/Gizmo';
 export class SvgRendererComponent implements AfterViewInit, OnDestroy {
   size = { width: 1200, height: 600 };
 
-  node = model<Gizmo<any> | OriginGizmo>();
+  node = model<Gizmo | OriginGizmo>();
   zoom = signal<number>(1);
 
   @ViewChild('svg', { static: true }) svg!: ElementRef<SVGElement>;
@@ -42,7 +42,7 @@ export class SvgRendererComponent implements AfterViewInit, OnDestroy {
     this.resize.disconnect();
   }
 
-  updateNode(node: Gizmo<any> | OriginGizmo): void {
+  updateNode(node: Gizmo | OriginGizmo): void {
     this.node.set({ ...node });
   }
 }

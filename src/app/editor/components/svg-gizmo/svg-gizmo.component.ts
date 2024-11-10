@@ -19,7 +19,8 @@ import {
 import { ModelService } from '../../services/model/model.service';
 
 @Component({
-  selector: '[app-svg-gizmo]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[app-svg-gizmo]',
   templateUrl: './svg-gizmo.component.html',
   styleUrl: './svg-gizmo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,9 +31,9 @@ export class SvgGizmoComponent {
   @Input() node!: Gizmo | OriginGizmo;
   @Output() nodeChange = new EventEmitter<Gizmo | OriginGizmo>();
 
-  @Input() zoom: number = 1;
-  @Input() parentAngle: number = 1;
-  @Input() parentChildrenCount: number = 0;
+  @Input() zoom = 1;
+  @Input() parentAngle = 1;
+  @Input() parentChildrenCount = 0;
   index = model<number>();
 
   get nodeAsOrigin() {

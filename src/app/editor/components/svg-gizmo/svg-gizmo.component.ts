@@ -32,7 +32,7 @@ export class SvgGizmoComponent {
   @Output() nodeChange = new EventEmitter<Gizmo | OriginGizmo>();
 
   @Input() zoom = 1;
-  @Input() parentAngle = 1;
+  @Input() parentAngle = 0;
   @Input() parentChildrenCount = 0;
   index = model<number>();
 

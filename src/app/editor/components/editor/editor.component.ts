@@ -13,6 +13,6 @@ import { ModelService } from '../../services/model/model.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditorComponent {
-  node = inject(ModelService).model;
+  node = inject(ModelService).model$;
   cdr = inject(ChangeDetectorRef);
 }

@@ -9,14 +9,12 @@ import {
   model,
   Output,
 } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
 import {
   AxialGizmo,
   Gizmo,
   OriginGizmo,
   RadialGizmo,
 } from '../../models/Gizmo';
-import { ModelService } from '../../services/model/model.service';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -26,7 +24,6 @@ import { ModelService } from '../../services/model/model.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SvgGizmoComponent {
-  model$ = toObservable(inject(ModelService).model);
   cdr = inject(ChangeDetectorRef);
   @Input() node!: Gizmo | OriginGizmo;
   @Output() nodeChange = new EventEmitter<Gizmo | OriginGizmo>();

@@ -5,7 +5,7 @@ import { OriginGizmo } from '../../models/Gizmo';
   providedIn: 'root',
 })
 export class ModelService {
-  model = signal<OriginGizmo>({
+  model$ = signal<OriginGizmo>({
     x: -500,
     y: 150,
     isRoot: true,

@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  inject,
   model,
   OnDestroy,
   signal,
   ViewChild,
 } from '@angular/core';
 import { Gizmo, OriginGizmo } from '../../models/Gizmo';
+import { AxesService } from '../../services/axes/axes.service';
 
 @Component({
   selector: 'app-svg-renderer',
@@ -19,6 +21,7 @@ import { Gizmo, OriginGizmo } from '../../models/Gizmo';
 export class SvgRendererComponent implements AfterViewInit, OnDestroy {
   size = { width: 1200, height: 600 };
 
+  axes$ = inject(AxesService).axes$;
   node = model<Gizmo | OriginGizmo>();
   zoom = signal<number>(1);
 

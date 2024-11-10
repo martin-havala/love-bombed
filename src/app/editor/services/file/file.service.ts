@@ -86,4 +86,11 @@ export class FileService {
     delete files[fileName];
     this.files$.set(files);
   }
+
+  getColumnId(data: { fileKey?: string; propertyKey?: string }) {
+    if (!data.fileKey || !data.propertyKey) {
+      throw new Error('fileKey and propertyKey are required');
+    }
+    return `${data.fileKey}:${data.propertyKey}`;
+  }
 }

@@ -10,13 +10,7 @@ import { TableViewerComponent } from '../table-viewer/table-viewer.component';
 @Component({
   selector: 'app-file-uploader',
   standalone: true,
-  imports: [
-    CommonModule,
-    MatButtonModule,
-    MatIconModule,
-    MatChipsModule,
-    TableViewerComponent,
-  ],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatChipsModule],
   templateUrl: './file-uploader.component.html',
   styleUrl: './file-uploader.component.scss',
 })

@@ -1,5 +1,19 @@
 <svg:g class="gizmo_outlined" role="figure">
   <svg:g [attr.transform]="gizmoTransformRotation">
+    <g class="anchor">
+      <circle
+        class="base anchor_hover"
+        [attr.r]="node.params.size"
+        (mousedown)="onMouseDown()"
+      />
+      <circle
+        class="base anchor_render"
+        [ngClass]="{ scaling: scaling }"
+        [attr.r]="node.params.size"
+        vector-effect="non-scaling-stroke"
+      />
+    </g>
+
     <path class="hover" [attr.d]="gizmoAttrD" />
     <path class="base axis_line_stroke" [attr.d]="gizmoAttrD" />
     <path class="base axis_line" [attr.d]="gizmoAttrD" />
@@ -20,20 +34,6 @@
       [attr.r]="gizmoRadius"
       (dblclick)="toggleAbsoluteAngle()"
     />
-
-    <g class="anchor">
-      <circle
-        class="base anchor_render"
-        [ngClass]="{ scaling: scaling }"
-        [attr.r]="node.params.size"
-        vector-effect="non-scaling-stroke"
-      />
-      <circle
-        class="base anchor_hover"
-        [attr.r]="node.params.size"
-        (mousedown)="onMouseDown()"
-      />
-    </g>
 
     <path
       class="base arrow"

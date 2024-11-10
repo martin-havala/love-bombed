@@ -13,14 +13,14 @@
       size.height
     "
     xmlns="http://www.w3.org/2000/svg"
-    >
+  >
     @if (node(); as n) {
-      <g
-        app-svg-gizmo
-        [node]="n"
-        (nodeChange)="updateNode($event)"
-        [zoom]="zoom()"
-        />
+    <g
+      app-svg-gizmo
+      [node]="n"
+      (nodeChange)="updateNode($event)"
+      [zoom]="zoom()"
+    />
     }
-    </svg:svg>
-  </div>
+  </svg:svg>
+</div>

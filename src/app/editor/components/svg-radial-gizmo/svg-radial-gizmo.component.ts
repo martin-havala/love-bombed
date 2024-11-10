@@ -109,8 +109,8 @@ export class SvgRadialGizmoComponent implements OnChanges {
         Math.round(
           Math.sqrt(
             0 +
-              ($event.pageX - this.originalPosition.x) ** 2 +
-              ($event.pageY - this.originalPosition.y) ** 2
+              ($event.clientX - this.originalPosition.x) ** 2 +
+              ($event.clientY - this.originalPosition.y) ** 2
           ) / this.zoom
         )
       );

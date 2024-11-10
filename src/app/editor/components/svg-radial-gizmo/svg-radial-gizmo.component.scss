@@ -50,9 +50,10 @@ text {
 
 .anchor {
   .anchor_hover {
-    fill: transparent !important;
+    fill: none !important;
     stroke: var(--color-background);
-    stroke-width: 6px;
+    stroke-width: 10px;
+    stroke-opacity: 0.6;
   }
 
   .anchor_render {

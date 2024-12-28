@@ -1,0 +1,63 @@
+.list-item {
+  break-inside: avoid;
+}
+
+.title {
+  font-weight: bolder;
+  padding: 1em 0 0.5em;
+  label {
+    display: inline-block;
+  }
+  .label::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.contemplation {
+  font-style: italic;
+  opacity: 0.8;
+  font-size: 0.8em;
+  padding: 0.2ex 0;
+  max-width: 50ex;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.hint {
+  font-size: 0.8em;
+  padding: 0.2ex 0;
+  max-width: 50ex;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.diary {
+  display: grid;
+  grid-template-areas: "date time empty" "entry entry entry" "- - add";
+  grid-template-columns: min-content min-content 1fr;
+  max-width: 40ex;
+
+  input {
+    height: 1.4em;
+  }
+
+  .date {
+    grid-area: date;
+  }
+  .time {
+    grid-area: time;
+  }
+  .entry {
+    grid-area: entry;
+    field-sizing: content;
+    resize: none;
+  }
+
+  .button {
+    grid-area: add;
+    width: auto;
+    text-align: right;
+  }
+}

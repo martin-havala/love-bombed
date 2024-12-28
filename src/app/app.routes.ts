@@ -3,8 +3,10 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadChildren: () =>
-      import('./editor/editor.module').then((m) => m.EditorModule),
+    loadComponent: () =>
+      import('./components/checklist/checklist.component').then(
+        (m) => m.ChecklistComponent
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

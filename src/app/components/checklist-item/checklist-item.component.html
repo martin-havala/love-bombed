@@ -1,0 +1,27 @@
+<div class="list-item">
+  <div class="core">
+    <div class="title">
+      <input type="checkbox" [id]="item.id" [name]="item.id" />
+      <label [for]="item.id">
+        <div class="label">{{ item.title }}</div>
+      </label>
+    </div>
+    <div class="contemplation">
+      {{ item.contemplation }}
+    </div>
+    <div class="hint">
+      {{ item.hint }}
+    </div>
+  </div>
+
+  @if (showDiary) {
+  <div class="diary">
+    <input class="date" type="date" #date />
+    <input class="time" type="time" #time />
+    <textarea class="entry" placeholder="Diary"></textarea>
+    <div class="button">
+      <button>+</button>
+    </div>
+  </div>
+  }
+</div>

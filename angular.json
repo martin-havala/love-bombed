@@ -4,6 +4,12 @@
   "newProjectRoot": "projects",
   "projects": {
     "ng-vis": {
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "sk-SK": "src/locale/messages.sk.xlf"
+        }
+      },
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -25,10 +31,9 @@
             "outputPath": "dist/ng-vis",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": ["zone.js", "@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
+            "localize": ["sk-SK"],
             "inlineStyleLanguage": "scss",
             "assets": [
               {
@@ -36,10 +41,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/stylesm3-theme.scss",
-              "src/styles.scss"
-            ],
+            "styles": ["src/stylesm3-theme.scss", "src/styles.scss"],
             "scripts": []
           },
           "configurations": {
@@ -86,7 +88,8 @@
           "options": {
             "polyfills": [
               "zone.js",
-              "zone.js/testing"
+              "zone.js/testing",
+              "@angular/localize/init"
             ],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
@@ -106,18 +109,13 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "src/**/*.ts",
-              "src/**/*.html"
-            ]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
           }
         }
       }
     }
   },
   "cli": {
-    "schematicCollections": [
-      "@angular-eslint/schematics"
-    ]
+    "schematicCollections": ["@angular-eslint/schematics"]
   }
 }

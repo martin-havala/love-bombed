@@ -1,0 +1,60 @@
+{
+  "checklistItems": {
+    "deepestLove": {
+      "title": "He express the deepest love to you",
+      "contemplation": "It's nice to hear that somebody loves you. But is it genuine? Isn't it a bit early? Is it too much? Is it too often? Is it too shallow?",
+      "hint": "Ask what he likes the most about you. Dig deeper, no fluff, expect nothing less than genuine attributes of yourself whe might've noticed"
+    },
+    "deepestLoveRequest": {
+      "title": "He demands affirmations of your love.",
+      "contemplation": "Please, love me back. Tell me how much you love me. For how long are you in touch?",
+      "hint": "Push back. Ain't that a bit too early?"
+    },
+    "superBoast": {
+      "title": "He's either super rich or super important",
+      "hint": "talk about money even you don't care "
+    },
+    "quickRecover": {
+      "title": "He recovers from any inflicted hurt a bit too early"
+    },
+    "noPictureUpdates": {
+      "title": "He don't ask for updates",
+      "hint": "He likes you much but surprisingly, he rarely ask for some new pic."
+    },
+    "repeatedAffirmations": {
+      "title": "He repeats expressions of love and care all time long",
+      "hint": "Honestly, do you believe it? It's repetitive as an ad for shoes you wanted to buy a month ago, yet all ads in your instagram feed are crazy about shoes."
+    },
+    "noGenuineInput": {
+      "title": "No genuine input",
+      "hint": "A good conversation partner takes care of your input. But an sincere acquiantance also explains deeper motivation & feelings "
+    },
+    "securityDrama": {
+      "title": "He is super sensitive about his own security",
+      "hint": "Have you mentioned some friends opinion about your dating? Was his reaction adequate?"
+    },
+    "confirmationLove": {
+      "title": "He express deepest your love every time you've followed his command",
+      "hint": "Let him explains why he loves you so much. Expect something nice and creative, nothing less"
+    },
+    "languageChange": {
+      "title": "His language or grammar changes the time",
+      "contemplation": "Working around the clock? Yeah, we all get tired in the evening. But somebody's grammar or language style may chance so drastically, one could say you talk to a different person. Sadly, that might be true.",
+      "hint": "Take some care about languages nuances used - once he might be a poet, next time he talks as an illiterate trash."
+    },
+    "promisesCheck": {
+      "title": "He makes bold promises, yet he don't follow them",
+      "contemplation": "Sure, it happens to everyone of us. We promise something and we forget. Push back, use this as weapon every time he's boasting about his deepest care."
+    },
+    "musicTaste": {
+      "title": "He's music taste is mainstream",
+      "contemplation": "Did he just mentioned his favourite interpret or a band? Somebody well known and popular, huh? No problem with that.",
+      "hint": "Ask about a favourite song. What he likes about it? Tempo? Beat? Lyrics? Didn't he mention some genre yet no artist playing such music? Ask."
+    },
+    "ignoredQuestions": {
+      "title": "He ignores your repeated demands for answers or clarity",
+      "contemplation": "Is this the care you deserve? I bet you're into genuine care and honesty. Do you fell something is not clear, yet every time you ask he's reluctant or just walks around the topic? Ditch him.",
+      "Hint": "Don't accept ignorance and shallow answers. If he cares, he has to care about your insecurities and build a trust."
+    }
+  }
+}

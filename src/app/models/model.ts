@@ -1,19 +1,16 @@
 export interface ChecklistItem {
   id: string;
   title: string;
-  hint: string;
+  hint?: string;
   contemplation?: string;
+  weight: number;
   checked: boolean;
-}
-
-export interface ChecklistItemHint {
-  itemId: string;
-  message: boolean;
 }
 
 export interface DiaryItem {
   note: string;
   creationDate: string;
+  /** Local `yyyy-MM-dd`, with `THH:mm` when the time is known. */
   messageDate: string;
   itemId: ChecklistItem['id'];
 }

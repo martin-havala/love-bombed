@@ -1,1 +1,16 @@
-<p>diary-item works!</p>
+<div class="meta">
+  <time [attr.datetime]="item.messageDate">{{
+    item.messageDate
+      | date : (item.messageDate.includes("T") ? "d MMM y, HH:mm" : "d MMM y")
+  }}</time>
+  <span i18n>noted {{ item.creationDate | date : "d MMM y, HH:mm" }}</span>
+  <button
+    type="button"
+    (click)="remove()"
+    aria-label="Delete diary entry"
+    i18n-aria-label
+  >
+    ×
+  </button>
+</div>
+<div class="note">{{ item.note }}</div>

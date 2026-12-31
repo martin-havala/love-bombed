@@ -1,0 +1,52 @@
+import { DiaryItem } from '../models/model';
+import { StorageService } from './storage.service';
+
+describe('StorageService', () => {
+  const entry = (messageDate: string): DiaryItem => ({
+    itemId: 'musicTaste',
+    note: messageDate,
+    messageDate,
+    creationDate: '2024-12-29T08:00:00.000Z',
+  });
+  const isChecked = (service: StorageService) =>
+    service.checklistItems().find((item) => item.id === 'musicTaste')?.checked;
+
+  beforeEach(() => localStorage.removeItem('love-bombed'));
+  afterEach(() => localStorage.removeItem('love-bombed'));
+
+  it('should keep ticks and sorted diary entries after a reload', () => {
+    const service = new StorageService();
+    service.setChecked('musicTaste', true);
+    service.addDiaryItem(entry('2024-12-28T10:00'));
+    service.addDiaryItem(entry('2024-12-27'));
+
+    const reloaded = new StorageService();
+    expect(isChecked(reloaded)).toBeTrue();
+    expect(reloaded.diaryItems().map((item) => item.note)).toEqual([
+      '2024-12-27',
+      '2024-12-28T10:00',
+    ]);
+
+    reloaded.setChecked('musicTaste', false);
+    reloaded.removeDiaryItem(reloaded.diaryItems()[0]);
+    const again = new StorageService();
+    expect(isChecked(again)).toBeFalse();
+    expect(again.diaryItems().length).toBe(1);
+  });
+
+  it('should pick up changes from another tab', () => {
+    const service = new StorageService();
+    new StorageService().addDiaryItem(entry('2024-12-27'));
+    window.dispatchEvent(new StorageEvent('storage'));
+    service.addDiaryItem(entry('2024-12-28'));
+    expect(new StorageService().diaryItems().length).toBe(2);
+  });
+
+  it('should report a failed save', () => {
+    const service = new StorageService();
+    spyOn(Storage.prototype, 'setItem').and.throwError('quota');
+    service.addDiaryItem(entry('2024-12-27'));
+    expect(service.saveFailed()).toBeTrue();
+    expect(service.diaryItems().length).toBe(1);
+  });
+});

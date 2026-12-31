@@ -1,5 +1,25 @@
+<div class="verdict">
+  <meter
+    min="0"
+    max="10"
+    low="3"
+    high="9"
+    optimum="0"
+    [value]="score()"
+    aria-label="Warning level"
+    i18n-aria-label
+  ></meter>
+  <p role="status">{{ verdict() }}</p>
+  @if (saveFailed()) {
+  <p role="alert" i18n>
+    Your browser refused to save this. Your latest changes will be lost when you
+    close the page.
+  </p>
+  }
+</div>
+
 <div class="list">
-  @for (item of items(); track $index) {
+  @for (item of items(); track item.id) {
   <app-checklist-item [item]="item" [showDiary]="true" />
   }
 </div>

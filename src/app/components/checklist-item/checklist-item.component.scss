@@ -3,11 +3,10 @@
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
   font-weight: bolder;
   padding: 1em 0 0.5em;
-  label {
-    display: inline-block;
-  }
   .label::first-letter {
     text-transform: uppercase;
   }

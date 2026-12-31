@@ -1,27 +1,72 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { getChecklistItems } from '../constants/checklist-item';
-import { ChecklistItem } from '../models/model';
+import { ChecklistItem, DiaryItem } from '../models/model';
 
-@Injectable({ providedIn: 'root', deps: [HttpClient] })
+const STORAGE_KEY = 'love-bombed';
+
+interface StoredState {
+  checked: ChecklistItem['id'][];
+  diary: DiaryItem[];
+}
+
+function load(): StoredState {
+  const empty = { checked: [], diary: [] };
+  try {
+    return { ...empty, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
+  } catch {
+    // Storage can be blocked by the browser; the first save then sets saveFailed.
+    return empty;
+  }
+}
+
+@Injectable({ providedIn: 'root' })
 export class StorageService {
-  http = inject(HttpClient);
-  checklistItems = signal<ChecklistItem[]>([]);
+  private state = signal(load());
+
+  checklistItems = computed<ChecklistItem[]>(() =>
+    getChecklistItems().map((item) => ({
+      ...item,
+      checked: this.state().checked.includes(item.id),
+    }))
+  );
+  diaryItems = computed(() =>
+    [...this.state().diary].sort((a, b) =>
+      a.messageDate.localeCompare(b.messageDate)
+    )
+  );
+  saveFailed = signal(false);
 
   constructor() {
-    this.init();
+    // Without this, a second open tab would overwrite entries added in the first.
+    window.addEventListener('storage', () => this.state.set(load()));
   }
 
-  async init() {
-    this.checklistItems.set(
-      Object.entries(getChecklistItems()).reduce((acc, [id, item]) => {
-        acc.push({
-          ...(item as unknown as ChecklistItem),
-          id,
-          checked: false,
-        });
-        return acc;
-      }, [] as ChecklistItem[])
-    );
+  setChecked(id: ChecklistItem['id'], checked: boolean) {
+    const others = this.state().checked.filter((other) => other !== id);
+    this.save({
+      ...this.state(),
+      checked: checked ? [...others, id] : others,
+    });
+  }
+
+  addDiaryItem(item: DiaryItem) {
+    this.save({ ...this.state(), diary: [...this.state().diary, item] });
+  }
+
+  removeDiaryItem(item: DiaryItem) {
+    this.save({
+      ...this.state(),
+      diary: this.state().diary.filter((other) => other !== item),
+    });
+  }
+
+  private save(state: StoredState) {
+    this.state.set(state);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      this.saveFailed.set(false);
+    } catch {
+      this.saveFailed.set(true);
+    }
   }
 }

@@ -1,16 +1,40 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { ChecklistItemComponent } from '../checklist-item/checklist-item.component';
 
 @Component({
   selector: 'app-checklist',
-  standalone: true,
   templateUrl: './checklist.component.html',
   styleUrl: './checklist.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ChecklistItemComponent],
-  providers: [StorageService],
 })
 export class ChecklistComponent {
-  items = inject(StorageService).checklistItems;
+  private storage = inject(StorageService);
+  items = this.storage.checklistItems;
+  saveFailed = this.storage.saveFailed;
+
+  score = computed(() =>
+    this.items().reduce((sum, item) => sum + (item.checked ? item.weight : 0), 0)
+  );
+
+  // The limits match low/high/max of the <meter> in the template.
+  verdict = computed(() => {
+    const score = this.score();
+    if (score >= 10) {
+      return $localize`Stop and talk to someone you trust. Don't send money, documents or intimate pictures.`;
+    }
+    if (score >= 4) {
+      return $localize`Several warning signs. Slow down and try the hints below.`;
+    }
+    if (score > 0) {
+      return $localize`Could be nothing. Keep your eyes open and write things down.`;
+    }
+    return $localize`Tick whatever sounds familiar.`;
+  });
 }

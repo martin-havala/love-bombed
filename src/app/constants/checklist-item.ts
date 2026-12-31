@@ -1,84 +1,121 @@
-export function getChecklistItems(
-  {
-    days,
-    pronoun,
-    possessive,
-  }: { days: number; pronoun: string; possessive: string } = {
-    days: 7,
-    pronoun: 'he',
-    possessive: 'his',
-  }
-): Record<string, { title: string; contemplation: string; hint: string }> {
-  return {
-    deepestLove: {
-      title: $localize`${pronoun} express t${pronoun} deepest love to you.`,
-      contemplation: $localize`It's nice to hear that somebody loves you. But is it genuine? Isn't it a bit early? Is it too much? Is it too often? Is it too shallow?`,
-      hint: $localize`Ask what ${pronoun} likes t${pronoun} most about you. Dig deeper, no fluff, expect nothing less than genuine attributes of yourself ${pronoun} might've noticed`,
+import { ChecklistItem } from '../models/model';
+
+// Weights are a judgement call, not science: 10 is enough to max out the score on its own.
+export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
+  return [
+    {
+      id: 'moneyRequest',
+      weight: 10,
+      title: $localize`They ask for money, gift cards or crypto.`,
+      contemplation: $localize`A sick relative, a frozen account, a ticket to finally meet you, an investment you can't miss. The story changes, the ask doesn't.`,
+      hint: $localize`Don't send anything, not even a small amount. Tell a friend about the request and listen to how it sounds out loud.`,
     },
-    deepestLoveRequest: {
-      title: $localize`${pronoun} demands affirmations of your love.`,
-      contemplation: $localize`For how long are you in touch? ${days} days? And ${pronoun} already demands you to express your love?`,
+    {
+      id: 'avoidsVideoCalls',
+      weight: 4,
+      title: $localize`They always cancel or avoid video calls.`,
+      contemplation: $localize`A broken camera, a bad connection, a secret job. Once is bad luck. Every time is a pattern.`,
+      hint: $localize`Suggest a short call right now, not next week. Notice whether you get a call or another excuse.`,
+    },
+    {
+      id: 'switchApp',
+      weight: 2,
+      title: $localize`They push you to move to another app.`,
+      contemplation: $localize`Dating sites ban reported scammers. Private messengers don't watch. Why the rush to leave?`,
+      hint: $localize`Say you'd like to stay where you are for now. Someone with a genuine interest will be fine with that.`,
+    },
+    {
+      id: 'deepestLove',
+      weight: 2,
+      title: $localize`They express the deepest love to you.`,
+      contemplation: $localize`It's nice to hear that somebody loves you. But is it genuine? Isn't it a bit early? Is it too much? Is it too often? Is it too shallow?`,
+      hint: $localize`Ask what they like the most about you. Dig deeper, no fluff, expect nothing less than genuine attributes of yourself they might've noticed.`,
+    },
+    {
+      id: 'deepestLoveRequest',
+      weight: 2,
+      title: $localize`They demand affirmations of your love.`,
+      contemplation: $localize`How long have you been in touch? And they already demand that you express your love?`,
       hint: $localize`Push back. Ain't that a bit too early?`,
     },
-    superBoast: {
-      title: $localize`He's either super rich or super important`,
-      contemplation: $localize`What a luck! T${possessive}  person seems to be a jackpot! Is ${pronoun} really into you? Does ${pronoun} behave like someone with a genuine interest, or ${pronoun} just wants to show off?`,
-      hint: $localize`Notice at which context ${pronoun} mentions ${possessive}  wealth or importance. Is it relevant? Is it a response to your question, or just a self-promotion?`,
+    {
+      id: 'superBoast',
+      weight: 2,
+      title: $localize`They're either super rich or super important.`,
+      contemplation: $localize`What luck! This person seems to be a jackpot! Are they really into you? Do they behave like someone with a genuine interest, or do they just want to show off?`,
+      hint: $localize`Notice in which context they mention their wealth or importance. Is it relevant? Is it a response to your question, or just self-promotion?`,
     },
-    quickRecover: {
-      title: $localize`${pronoun} recovers from any inflicted hurt a bit too early`,
+    {
+      id: 'quickRecover',
+      weight: 1,
+      title: $localize`They recover from any inflicted hurt a bit too early.`,
       contemplation: $localize`Yeah, communication is sometimes a real pain and each misunderstanding might hurt. But is it really that easy to recover? Does the drama match the healing period?`,
-      hint: $localize`Try to notice an imbalance here. Some people are pure drama and tend to overreact - you can help ${possessive} by admitting your responsibility, yet providing some reality check whether ${possessive} reaction was not a bit over the top.`,
+      hint: $localize`Try to notice an imbalance here. Some people are pure drama and tend to overreact - you can help them by admitting your responsibility, yet providing some reality check whether their reaction was not a bit over the top.`,
     },
-    noPictureUpdates: {
-      title: $localize`${pronoun} don't ask for any picture updates`,
-      contemplation: $localize``,
-      hint: $localize`${pronoun} likes you much but surprisingly, ${pronoun} rarely ask for some new pic.`,
+    {
+      id: 'noPictureUpdates',
+      weight: 1,
+      title: $localize`They don't ask for any picture updates.`,
+      hint: $localize`They like you so much but, surprisingly, they rarely ask for a new pic.`,
     },
-    neverAnActualpicture: {
-      title: $localize`${pronoun} never sends an actual picture of himself.`,
-      contemplation: $localize`Is that really hard? We live in times when you can make a selfie in a second. And even if you ask, he's using some archive pics.`,
-      hint: $localize`Try to ask for a picture with a specific pose or a gesture. Like a wink. Or from a bed while going to sleep.`,
+    {
+      id: 'neverAnActualPicture',
+      weight: 4,
+      title: $localize`They never send an actual picture of themselves.`,
+      contemplation: $localize`Is that really hard? We live in times when you can take a selfie in a second. And even if you ask, they're using some archive pics.`,
+      hint: $localize`Try to ask for a picture with a specific pose or a gesture. Like a wink. Or from bed while going to sleep.`,
     },
-    repeatedAffirmations: {
-      title: $localize`${pronoun} repeats expressions of love and care all time long.`,
-      contemplation: $localize`It's nice and cute. But again - is it genuine? Has something new happened that triggers new wave of affection?`,
-      hint: $localize`Honestly, do you believe it? It's repetitive as an ad for shoes you wanted to buy a month ago, yet all ads in your instagram feed are crazy about shoes.`,
+    {
+      id: 'repeatedAffirmations',
+      weight: 1,
+      title: $localize`They repeat expressions of love and care all the time.`,
+      contemplation: $localize`It's nice and cute. But again - is it genuine? Has something new happened that triggers a new wave of affection?`,
+      hint: $localize`Honestly, do you believe it? It's as repetitive as an ad for shoes you wanted to buy a month ago, yet all ads in your Instagram feed are crazy about shoes.`,
     },
-    noGenuineInput: {
-      title: $localize`${pronoun} provides no genuine input`,
-      contemplation: $localize``,
-      hint: $localize`A good conversation partner takes care of your input. But an sincere acquaintance also explains deeper motivation & feelings`,
+    {
+      id: 'noGenuineInput',
+      weight: 2,
+      title: $localize`They provide no genuine input.`,
+      hint: $localize`A good conversation partner takes care of your input. But a sincere acquaintance also explains deeper motivation & feelings.`,
     },
-    securityDrama: {
-      title: $localize`${pronoun} is super sensitive about ${possessive}  own security`,
-      contemplation: $localize``,
-      hint: $localize`Have you mentioned some friends opinion about your dating? Was ${possessive}  reaction adequate?`,
+    {
+      id: 'securityDrama',
+      weight: 3,
+      title: $localize`They are super sensitive about their own security.`,
+      hint: $localize`Have you mentioned some friend's opinion about your dating? Was their reaction adequate?`,
     },
-    confirmationLove: {
-      title: $localize`${pronoun} express deepest your love every time you've followed ${possessive}  command`,
-      contemplation: $localize``,
-      hint: $localize`Let him explains why ${pronoun} loves you so much. Expect something nice and creative, nothing less`,
+    {
+      id: 'confirmationLove',
+      weight: 3,
+      title: $localize`They express the deepest love every time you've followed their command.`,
+      hint: $localize`Let them explain why they love you so much. Expect something nice and creative, nothing less.`,
     },
-    languageChange: {
-      title: $localize`${possessive}  language or grammar changes t${pronoun} time`,
-      contemplation: $localize`Working around t${pronoun} clock? Yeah, we all get tired in t${pronoun} evening. But somebody's grammar or language style may chance so drastically, one could say you talk to a different person. Sadly, that might be true.`,
-      hint: $localize`Take some care about languages nuances used - once ${pronoun} might be a poet, next time ${pronoun} talks as an illiterate trash.`,
+    {
+      id: 'languageChange',
+      weight: 4,
+      title: $localize`Their language or grammar changes with the time of day.`,
+      contemplation: $localize`Working around the clock? Yeah, we all get tired in the evening. But somebody's grammar or language style may change so drastically, one could say you talk to a different person. Sadly, that might be true.`,
+      hint: $localize`Pay attention to the language nuances used - once they might be a poet, next time they can barely put a sentence together.`,
     },
-    promisesCheck: {
-      title: $localize`${pronoun} makes bold promises, yet ${pronoun} don't follow them`,
-      contemplation: $localize`Sure, it happens to everyone of us. We promise something and we forget. Push back, use t${possessive}  as weapon every time he's boasting about ${possessive}  deepest care.`,
-      hint: $localize``,
+    {
+      id: 'promisesCheck',
+      weight: 2,
+      title: $localize`They make bold promises, yet they don't follow them.`,
+      contemplation: $localize`Sure, it happens to every one of us. We promise something and we forget. Push back, bring this up every time they're boasting about their deepest care.`,
     },
-    musicTaste: {
-      title: $localize`${possessive} music taste is mainstream.`,
-      contemplation: $localize`Did ${pronoun} just mentioned ${possessive} favourite interpret or a band? Somebody well known and popular, huh? No problem with that.`,
-      hint: $localize`Ask about a favourite song. What ${pronoun} likes about it? Tempo? Beat? Lyrics? Didn't ${pronoun} mention some genre yet no artist playing such music? Ask.`,
+    {
+      id: 'musicTaste',
+      weight: 1,
+      title: $localize`Their music taste is mainstream.`,
+      contemplation: $localize`Did they just mention their favourite singer or a band? Somebody well known and popular, huh? No problem with that.`,
+      hint: $localize`Ask about a favourite song. What do they like about it? Tempo? Beat? Lyrics? Didn't they mention some genre yet no artist playing such music? Ask.`,
     },
-    ignoredQuestions: {
-      title: $localize`${pronoun} ignores your repeated demands for answers or clarity`,
-      contemplation: $localize`Is t${possessive}  t${pronoun} care you deserve? I bet you're into genuine care and honesty. Do you fell something is not clear, yet every time you ask he's reluctant or just walks around t${pronoun} topic? Ditch him.`,
-      hint: $localize`Don't accept ignorance and shallow answers. If ${pronoun} cares, ${pronoun} has to care about your insecurities and build a trust.`,
+    {
+      id: 'ignoredQuestions',
+      weight: 3,
+      title: $localize`They ignore your repeated demands for answers or clarity.`,
+      contemplation: $localize`Is this the care you deserve? I bet you're into genuine care and honesty. Do you feel something is not clear, yet every time you ask they're reluctant or just walk around the topic? Ditch them.`,
+      hint: $localize`Don't accept ignorance and shallow answers. If they care, they have to care about your insecurities and build trust.`,
     },
-  };
+  ];
 }

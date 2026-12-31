@@ -1,13 +1,28 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Input,
+} from '@angular/core';
+import { DiaryItem } from '../../models/model';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-diary-item',
-  standalone: true,
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './diary-item.component.html',
   styleUrl: './diary-item.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DiaryItemComponent {
+  @Input({ required: true }) item!: DiaryItem;
 
+  private storage = inject(StorageService);
+
+  remove() {
+    if (confirm($localize`Delete this diary entry?`)) {
+      this.storage.removeDiaryItem(this.item);
+    }
+  }
 }

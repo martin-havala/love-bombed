@@ -17,6 +17,7 @@ describe('ChecklistItemComponent', () => {
       id: 'test',
       title: 'Test',
       weight: 1,
+      points: 1,
       checked: false,
     });
     fixture.componentRef.setInput('showDiary', true);
@@ -29,7 +30,7 @@ describe('ChecklistItemComponent', () => {
   function submit(date: string, note: string) {
     element.querySelector<HTMLInputElement>('.date')!.value = date;
     element.querySelector<HTMLTextAreaElement>('.entry')!.value = note;
-    element.querySelector<HTMLButtonElement>('.button button')!.click();
+    element.querySelector<HTMLButtonElement>('.diary button')!.click();
     fixture.detectChanges();
   }
 

@@ -20,7 +20,7 @@ export class ChecklistComponent {
   saveFailed = this.storage.saveFailed;
 
   score = computed(() =>
-    this.items().reduce((sum, item) => sum + (item.checked ? item.weight : 0), 0)
+    this.items().reduce((sum, item) => sum + (item.checked ? item.points : 0), 0)
   );
 
   // The limits match low/high/max of the <meter> in the template.

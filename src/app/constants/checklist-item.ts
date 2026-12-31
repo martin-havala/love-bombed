@@ -1,7 +1,9 @@
 import { ChecklistItem } from '../models/model';
 
-// Weights are a judgement call, not science: 10 is enough to max out the score on its own.
-export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
+// Weights are a judgement call, not science: how hard is the sign to explain innocently?
+// 10 = enough on its own, 5 = they may not be who they say, 3-4 = pressure or evasion,
+// 2 = common in scams but also in real life, 1 = only means something next to other signs.
+export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[] {
   return [
     {
       id: 'moneyRequest',
@@ -12,7 +14,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     },
     {
       id: 'avoidsVideoCalls',
-      weight: 4,
+      weight: 5,
       title: $localize`They always cancel or avoid video calls.`,
       contemplation: $localize`A broken camera, a bad connection, a secret job. Once is bad luck. Every time is a pattern.`,
       hint: $localize`Suggest a short call right now, not next week. Notice whether you get a call or another excuse.`,
@@ -33,7 +35,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     },
     {
       id: 'deepestLoveRequest',
-      weight: 2,
+      weight: 3,
       title: $localize`They demand affirmations of your love.`,
       contemplation: $localize`How long have you been in touch? And they already demand that you express your love?`,
       hint: $localize`Push back. Ain't that a bit too early?`,
@@ -60,7 +62,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     },
     {
       id: 'neverAnActualPicture',
-      weight: 4,
+      weight: 5,
       title: $localize`They never send an actual picture of themselves.`,
       contemplation: $localize`Is that really hard? We live in times when you can take a selfie in a second. And even if you ask, they're using some archive pics.`,
       hint: $localize`Try to ask for a picture with a specific pose or a gesture. Like a wink. Or from bed while going to sleep.`,
@@ -74,7 +76,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     },
     {
       id: 'noGenuineInput',
-      weight: 2,
+      weight: 1,
       title: $localize`They provide no genuine input.`,
       hint: $localize`A good conversation partner takes care of your input. But a sincere acquaintance also explains deeper motivation & feelings.`,
     },
@@ -86,13 +88,13 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     },
     {
       id: 'confirmationLove',
-      weight: 3,
+      weight: 4,
       title: $localize`They express the deepest love every time you've followed their command.`,
       hint: $localize`Let them explain why they love you so much. Expect something nice and creative, nothing less.`,
     },
     {
       id: 'languageChange',
-      weight: 4,
+      weight: 3,
       title: $localize`Their language or grammar changes with the time of day.`,
       contemplation: $localize`Working around the clock? Yeah, we all get tired in the evening. But somebody's grammar or language style may change so drastically, one could say you talk to a different person. Sadly, that might be true.`,
       hint: $localize`Pay attention to the language nuances used - once they might be a poet, next time they can barely put a sentence together.`,
@@ -106,7 +108,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked'>[] {
     {
       id: 'musicTaste',
       weight: 1,
-      title: $localize`Their music taste is mainstream.`,
+      title: $localize`Their music taste is mainstream and short on details.`,
       contemplation: $localize`Did they just mention their favourite singer or a band? Somebody well known and popular, huh? No problem with that.`,
       hint: $localize`Ask about a favourite song. What do they like about it? Tempo? Beat? Lyrics? Didn't they mention some genre yet no artist playing such music? Ask.`,
     },

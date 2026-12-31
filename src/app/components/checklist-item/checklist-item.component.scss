@@ -1,62 +1,97 @@
-.list-item {
-  break-inside: avoid;
+.card {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--border-radius);
+
+  &.checked {
+    border-color: var(--color-alert);
+  }
 }
 
 .title {
   display: flex;
-  align-items: baseline;
-  font-weight: bolder;
-  padding: 1em 0 0.5em;
-  .label::first-letter {
-    text-transform: uppercase;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-weight: 600;
+
+  input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem 0;
+    accent-color: var(--color-alert);
   }
+  label {
+    flex: 1;
+    cursor: pointer;
+  }
+}
+
+.weight {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+
+  .checked & {
+    color: var(--color-alert);
+  }
+}
+
+.card p {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
 }
 
 .contemplation {
-  font-style: italic;
-  opacity: 0.8;
-  font-size: 0.8em;
-  padding: 0.2ex 0;
-  max-width: 50ex;
-  &::first-letter {
-    text-transform: uppercase;
-  }
+  color: var(--color-muted);
 }
 
 .hint {
-  font-size: 0.8em;
-  padding: 0.2ex 0;
-  max-width: 50ex;
-  &::first-letter {
-    text-transform: uppercase;
-  }
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-primary);
+}
+
+details {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+summary {
+  width: fit-content;
+  color: var(--color-primary);
+  cursor: pointer;
 }
 
 .diary {
-  display: grid;
-  grid-template-areas: "date time empty" "entry entry entry" "- - add";
-  grid-template-columns: min-content min-content 1fr;
-  max-width: 40ex;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 
-  input {
-    height: 1.4em;
-  }
-
-  .date {
-    grid-area: date;
-  }
-  .time {
-    grid-area: time;
+  input,
+  textarea {
+    box-sizing: border-box;
+    padding: 0.4rem 0.6rem;
+    background: var(--color-field);
+    border: 1px solid var(--color-outline);
+    border-radius: 6px;
   }
   .entry {
-    grid-area: entry;
+    width: 100%;
+    min-height: 4.5rem;
     field-sizing: content;
-    resize: none;
+    resize: vertical;
   }
-
-  .button {
-    grid-area: add;
-    width: auto;
-    text-align: right;
+  button {
+    margin-left: auto;
+    padding: 0.4rem 1rem;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: 99px;
+    font-weight: 600;
+    cursor: pointer;
   }
 }

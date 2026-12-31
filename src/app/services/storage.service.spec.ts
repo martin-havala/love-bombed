@@ -34,6 +34,20 @@ describe('StorageService', () => {
     expect(again.diaryItems().length).toBe(1);
   });
 
+  it('should tick a sign and add a point for each diary entry', () => {
+    const service = new StorageService();
+    const music = () =>
+      service.checklistItems().find((item) => item.id === 'musicTaste')!;
+    const weight = music().weight;
+    service.addDiaryItem(entry('2024-12-27'));
+    service.addDiaryItem(entry('2024-12-28'));
+    expect(music().checked).toBeTrue();
+    expect(music().points).toBe(weight + 2);
+
+    service.removeDiaryItem(service.diaryItems()[0]);
+    expect(music().points).toBe(weight + 1);
+  });
+
   it('should pick up changes from another tab', () => {
     const service = new StorageService();
     new StorageService().addDiaryItem(entry('2024-12-27'));

@@ -1,20 +1,39 @@
 :host {
   display: block;
-  max-width: 50ex;
-  padding: 0.4em 0;
-  font-size: 0.8em;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-field);
+  border-radius: 6px;
+  font-size: 0.875rem;
 }
 
 .meta {
   display: flex;
   align-items: center;
-  gap: 1ex;
+  gap: 0.75rem;
 
+  time {
+    font-weight: 600;
+  }
   span {
-    opacity: 0.8;
+    color: var(--color-muted);
+    font-size: 0.75rem;
   }
   button {
     margin-left: auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-alert);
+    }
   }
 }
 

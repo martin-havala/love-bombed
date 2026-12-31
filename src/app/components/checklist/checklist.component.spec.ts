@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { StorageService } from '../../services/storage.service';
 import { ChecklistComponent } from './checklist.component';
 
 describe('ChecklistComponent', () => {
@@ -30,6 +31,16 @@ describe('ChecklistComponent', () => {
     ).toBe(ids.length);
   });
 
+  it('should keep the title and warning level visible while scrolling', () => {
+    const header: HTMLElement = fixture.nativeElement.querySelector('header');
+    expect(header.querySelector('h1')?.textContent).toBe('love-bombed');
+    expect(header.querySelector('meter')).not.toBeNull();
+    window.scrollTo(0, document.body.scrollHeight);
+    expect(window.scrollY).toBeGreaterThan(0);
+    expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
+    window.scrollTo(0, 0);
+  });
+
   it('should weigh ticked items', () => {
     expect(component.score()).toBe(0);
     tick('musicTaste');
@@ -41,8 +52,38 @@ describe('ChecklistComponent', () => {
     expect(component.score()).toBe(3);
   });
 
+  it('should raise the score with each diary entry of a ticked item', () => {
+    TestBed.inject(StorageService).addDiaryItem({
+      itemId: 'musicTaste',
+      note: 'note',
+      messageDate: '2024-12-28',
+      creationDate: '2024-12-29T08:00:00.000Z',
+    });
+    expect(component.score()).toBe(2);
+    fixture.detectChanges();
+    tick('musicTaste');
+    expect(component.score()).toBe(0);
+  });
+
   it('should give the strongest warning for a money request alone', () => {
     tick('moneyRequest');
     expect(component.verdict()).toContain('Stop');
+  });
+
+  it('should give the strongest warning when their identity is never shown', () => {
+    tick('avoidsVideoCalls');
+    expect(component.verdict()).toContain('Several warning signs');
+    tick('neverAnActualPicture');
+    expect(component.verdict()).toContain('Stop');
+  });
+
+  it('should not raise an alarm for someone who is merely dull', () => {
+    ['noGenuineInput', 'musicTaste', 'noPictureUpdates'].forEach(tick);
+    expect(component.verdict()).toContain('Could be nothing');
+  });
+
+  it('should list the strongest signs first', () => {
+    const weights = component.items().map((item) => item.weight);
+    expect(weights).toEqual([...weights].sort((a, b) => b - a));
   });
 });

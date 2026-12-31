@@ -1,63 +1,57 @@
-<div class="list-item">
-  <div class="core">
-    <div class="title">
-      <input
-        type="checkbox"
-        #checkbox
-        [id]="item.id"
-        [name]="item.id"
-        [checked]="item.checked"
-        (change)="storage.setChecked(item.id, checkbox.checked)"
-      />
-      <label [for]="item.id">
-        <div class="label">{{ item.title }}</div>
-      </label>
-    </div>
-    @if (item.contemplation) {
-    <div class="contemplation">
-      {{ item.contemplation }}
-    </div>
-    } @if (item.hint) {
-    <div class="hint">
-      {{ item.hint }}
-    </div>
-    }
+<div class="card" [class.checked]="item.checked">
+  <div class="title">
+    <input
+      type="checkbox"
+      #checkbox
+      [id]="item.id"
+      [name]="item.id"
+      [checked]="item.checked"
+      (change)="storage.setChecked(item.id, checkbox.checked)"
+    />
+    <label [for]="item.id">{{ item.title }}</label>
+    <span class="weight" title="Added to the warning level" i18n-title
+      >+{{ item.points }}</span
+    >
   </div>
-
-  @if (showDiary) { @for (entry of diaryItems; track entry) {
+  @if (item.contemplation) {
+  <p class="contemplation">{{ item.contemplation }}</p>
+  } @if (item.hint) {
+  <p class="hint">{{ item.hint }}</p>
+  } @if (showDiary) { @for (entry of diaryItems; track entry) {
   <app-diary-item [item]="entry" />
   }
-  <form
-    class="diary"
-    (submit)="addEntry($event, date.value, time.value, entry.value)"
-  >
-    <input
-      class="date"
-      type="date"
-      required
-      #date
-      aria-label="Message date"
-      i18n-aria-label
-    />
-    <input
-      class="time"
-      type="time"
-      #time
-      aria-label="Message time (optional)"
-      i18n-aria-label
-    />
-    <textarea
-      class="entry"
-      required
-      #entry
-      placeholder="Diary"
-      i18n-placeholder
-      aria-label="Diary entry"
-      i18n-aria-label
-    ></textarea>
-    <div class="button">
-      <button aria-label="Add diary entry" i18n-aria-label>+</button>
-    </div>
-  </form>
+  <details>
+    <summary i18n>Write it down (+1)</summary>
+    <form
+      class="diary"
+      (submit)="addEntry($event, date.value, time.value, entry.value)"
+    >
+      <input
+        class="date"
+        type="date"
+        required
+        #date
+        aria-label="Message date"
+        i18n-aria-label
+      />
+      <input
+        class="time"
+        type="time"
+        #time
+        aria-label="Message time (optional)"
+        i18n-aria-label
+      />
+      <textarea
+        class="entry"
+        required
+        #entry
+        placeholder="What happened?"
+        i18n-placeholder
+        aria-label="Diary entry"
+        i18n-aria-label
+      ></textarea>
+      <button i18n>Add entry</button>
+    </form>
+  </details>
   }
 </div>

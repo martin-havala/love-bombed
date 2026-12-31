@@ -2,14 +2,38 @@
 @use "./stylesm3-theme" as theme;
 
 :root {
-  --color-background: white;
-  --color-primary: teal;
-  --color-string: orange;
-  --color-number: orangered;
-  --border-radius: 5px;
+  color-scheme: dark;
+  --color-surface: #1c2020;
+  --color-field: #101414;
+  --color-outline: #3e4948;
+  --color-muted: #bec9c8;
+  --color-primary: #83d4d4;
+  --color-on-primary: #003737;
+  --color-alert: #ffb3b2;
+  --border-radius: 12px;
+  // Centres the content while the header background stays full width.
+  --page-padding: max(1rem, (100% - 72rem) / 2);
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 html {
+  // Keeps focused fields from hiding behind the sticky header.
+  scroll-padding-top: 10rem;
   @include mat.all-component-themes(theme.$dark-theme);
   @include mat.typography-hierarchy(theme.$dark-theme);
   @include mat.elevation-classes();

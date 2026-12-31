@@ -24,10 +24,15 @@ export class StorageService {
   private state = signal(load());
 
   checklistItems = computed<ChecklistItem[]>(() =>
-    getChecklistItems().map((item) => ({
-      ...item,
-      checked: this.state().checked.includes(item.id),
-    }))
+    getChecklistItems()
+      .map((item) => ({
+        ...item,
+        checked: this.state().checked.includes(item.id),
+        points:
+          item.weight +
+          this.state().diary.filter((entry) => entry.itemId === item.id).length,
+      }))
+      .sort((a, b) => b.weight - a.weight)
   );
   diaryItems = computed(() =>
     [...this.state().diary].sort((a, b) =>
@@ -49,8 +54,13 @@ export class StorageService {
     });
   }
 
+  /** Also ticks the sign: a noted occurrence means it happened. */
   addDiaryItem(item: DiaryItem) {
-    this.save({ ...this.state(), diary: [...this.state().diary, item] });
+    const { checked, diary } = this.state();
+    this.save({
+      checked: [...new Set([...checked, item.itemId])],
+      diary: [...diary, item],
+    });
   }
 
   removeDiaryItem(item: DiaryItem) {

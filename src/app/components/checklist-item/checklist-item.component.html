@@ -1,3 +1,4 @@
+@let isMax = item.points === 2 * item.weight;
 <div class="card" [class.checked]="item.checked">
   <div class="title">
     <input
@@ -10,7 +11,9 @@
     />
     <label [for]="item.id">{{ item.title }}</label>
     <span class="weight" title="Added to the warning level" i18n-title
-      >+{{ item.points }}</span
+      >+{{ item.points }}@if (isMax) {
+      <ng-container i18n> max</ng-container>
+      }</span
     >
   </div>
   @if (item.contemplation) {
@@ -21,7 +24,10 @@
   <app-diary-item [item]="entry" />
   }
   <details (toggle)="reset()">
-    <summary i18n>Write it down (+1)</summary>
+    <summary>
+      <ng-container i18n>Write it down</ng-container>
+      @if (!isMax) { (+1) }
+    </summary>
     <form class="diary" (submit)="addEntry($event, entry)">
       <fieldset class="days" aria-label="Date" i18n-aria-label>
         <!-- The transparent input covers the button, so the browser's own calendar opens here. -->

@@ -23,7 +23,7 @@ export class ChecklistComponent {
     this.items().reduce((sum, item) => sum + (item.checked ? item.points : 0), 0)
   );
 
-  // Diary entries make the score unlimited, so the bar (in %) flattens out but never gets stuck at full.
+  // The score can go far beyond 10, so the bar (in %) flattens out but never gets stuck at full.
   level = computed(() => (100 * this.score()) / (this.score() + 5));
 
   // The limits match the bar colours in the template.

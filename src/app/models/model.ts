@@ -4,7 +4,7 @@ export interface ChecklistItem {
   hint?: string;
   contemplation?: string;
   weight: number;
-  /** Weight plus one for each diary entry. */
+  /** Weight plus one for each diary entry, up to twice the weight. */
   points: number;
   checked: boolean;
 }

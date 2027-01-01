@@ -3,20 +3,20 @@ import { StorageService } from './storage.service';
 
 describe('StorageService', () => {
   const entry = (messageDate: string): DiaryItem => ({
-    itemId: 'musicTaste',
+    itemId: 'moneyRequest',
     note: messageDate,
     messageDate,
     creationDate: '2024-12-29T08:00:00.000Z',
   });
   const isChecked = (service: StorageService) =>
-    service.checklistItems().find((item) => item.id === 'musicTaste')?.checked;
+    service.checklistItems().find((item) => item.id === 'moneyRequest')?.checked;
 
   beforeEach(() => localStorage.removeItem('love-bombed'));
   afterEach(() => localStorage.removeItem('love-bombed'));
 
   it('should keep ticks and sorted diary entries after a reload', () => {
     const service = new StorageService();
-    service.setChecked('musicTaste', true);
+    service.setChecked('moneyRequest', true);
     service.addDiaryItem(entry('2024-12-28'));
     service.addDiaryItem(entry('2024-12-27'));
 
@@ -27,7 +27,7 @@ describe('StorageService', () => {
       '2024-12-28',
     ]);
 
-    reloaded.setChecked('musicTaste', false);
+    reloaded.setChecked('moneyRequest', false);
     reloaded.removeDiaryItem(reloaded.diaryItems()[0]);
     const again = new StorageService();
     expect(isChecked(again)).toBeFalse();
@@ -36,16 +36,25 @@ describe('StorageService', () => {
 
   it('should tick a sign and add a point for each diary entry', () => {
     const service = new StorageService();
-    const music = () =>
-      service.checklistItems().find((item) => item.id === 'musicTaste')!;
-    const weight = music().weight;
+    const money = () =>
+      service.checklistItems().find((item) => item.id === 'moneyRequest')!;
+    const weight = money().weight;
     service.addDiaryItem(entry('2024-12-27'));
     service.addDiaryItem(entry('2024-12-28'));
-    expect(music().checked).toBeTrue();
-    expect(music().points).toBe(weight + 2);
+    expect(money().checked).toBeTrue();
+    expect(money().points).toBe(weight + 2);
 
     service.removeDiaryItem(service.diaryItems()[0]);
-    expect(music().points).toBe(weight + 1);
+    expect(money().points).toBe(weight + 1);
+  });
+
+  it('should at most double the points of a sign', () => {
+    const service = new StorageService();
+    for (let i = 0; i < 9; i++) {
+      service.addDiaryItem({ ...entry('2024-12-27'), itemId: 'deepestLove' });
+    }
+    const love = service.checklistItems().find((i) => i.id === 'deepestLove')!;
+    expect(love.points).toBe(2 * love.weight);
   });
 
   it('should sort entries of one day by part of day', () => {

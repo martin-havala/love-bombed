@@ -43,32 +43,32 @@ describe('ChecklistComponent', () => {
 
   it('should weigh ticked items', () => {
     expect(component.score()).toBe(0);
-    tick('musicTaste');
+    tick('genericTaste');
     expect(component.score()).toBe(1);
     expect(component.verdict()).toContain('Could be nothing');
     tick('ignoredQuestions');
     expect(component.verdict()).toContain('Several warning signs');
-    tick('musicTaste');
+    tick('genericTaste');
     expect(component.score()).toBe(3);
   });
 
   it('should raise the score with each diary entry of a ticked item', () => {
     TestBed.inject(StorageService).addDiaryItem({
-      itemId: 'musicTaste',
+      itemId: 'genericTaste',
       note: 'note',
       messageDate: '2024-12-28',
       creationDate: '2024-12-29T08:00:00.000Z',
     });
     expect(component.score()).toBe(2);
     fixture.detectChanges();
-    tick('musicTaste');
+    tick('genericTaste');
     expect(component.score()).toBe(0);
   });
 
   it('should lower the bar when an entry is removed at a high score', () => {
     const storage = TestBed.inject(StorageService);
     const bar: HTMLElement = fixture.nativeElement.querySelector('.bar');
-    for (let day = 10; day < 30; day++) {
+    for (let day = 10; day < 20; day++) {
       storage.addDiaryItem({
         itemId: 'moneyRequest',
         note: 'note',
@@ -83,7 +83,7 @@ describe('ChecklistComponent', () => {
     fixture.detectChanges();
     expect(bar.offsetWidth).toBeLessThan(before);
     expect(fixture.nativeElement.querySelector('.score').textContent).toBe(
-      'Score: 29'
+      'Score: 19'
     );
   });
 
@@ -100,8 +100,21 @@ describe('ChecklistComponent', () => {
   });
 
   it('should not raise an alarm for someone who is merely dull', () => {
-    ['noGenuineInput', 'musicTaste', 'noPictureUpdates'].forEach(tick);
+    ['genericMessages', 'genericTaste'].forEach(tick);
     expect(component.verdict()).toContain('Could be nothing');
+  });
+
+  it('should not give the strongest warning for repeated affection alone', () => {
+    const storage = TestBed.inject(StorageService);
+    for (let i = 0; i < 20; i++) {
+      storage.addDiaryItem({
+        itemId: 'deepestLove',
+        note: 'note',
+        messageDate: '2024-12-28',
+        creationDate: '2024-12-29T08:00:00.000Z',
+      });
+    }
+    expect(component.verdict()).toContain('Several warning signs');
   });
 
   it('should list the strongest signs first', () => {

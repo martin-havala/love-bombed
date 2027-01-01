@@ -25,9 +25,10 @@ export class ChecklistComponent {
   items = this.storage.checklistItems;
   saveFailed = this.storage.saveFailed;
 
-  byCategory = signal(false);
+  showExamples = computed(() => this.storage.view().showExamples);
+  byCategory = computed(() => this.storage.view().byCategory);
   /** Ids ticked when the order was last chosen, so a card doesn't jump away as you tick it. */
-  tickedFirst = signal<string[] | null>(null);
+  tickedFirst = signal(this.storage.view().tickedFirst ? this.tickedIds() : null);
   /** The items come strongest first, which also holds within each group. */
   sortedItems = computed(() => {
     const items = this.byCategory()
@@ -75,20 +76,39 @@ export class ChecklistComponent {
     return $localize`Tick whatever sounds familiar.`;
   });
 
+  private tickedIds() {
+    return this.items()
+      .filter((item) => item.checked)
+      .map((item) => item.id);
+  }
+
+  toggleExamples() {
+    // Cards above change their height, so hold the one being read in place.
+    const reading = [
+      ...this.host.querySelectorAll('app-checklist-item'),
+    ].find((card) => card.getBoundingClientRect().bottom > innerHeight / 3);
+    const before = reading?.getBoundingClientRect().top ?? 0;
+    this.storage.setView({ showExamples: !this.showExamples() });
+    this.app.tick();
+    const after = reading?.getBoundingClientRect().top ?? 0;
+    scrollBy({ top: after - before, behavior: 'instant' });
+  }
+
   sort(byCategory: boolean, tickedFirst: boolean) {
     const cards = [
       ...this.host.querySelectorAll<HTMLElement>('app-checklist-item'),
     ];
     const before = cards.map((card) => card.getBoundingClientRect());
 
-    this.byCategory.set(byCategory);
-    this.tickedFirst.set(
-      tickedFirst
-        ? this.items().filter((item) => item.checked).map((item) => item.id)
-        : null
-    );
+    this.storage.setView({ byCategory, tickedFirst });
+    this.tickedFirst.set(tickedFirst ? this.tickedIds() : null);
     // Render now, so the new positions can be measured.
     this.app.tick();
+    // The buttons stay in reach while scrolling, but a new order is read from the top.
+    const { top } = this.host.getBoundingClientRect();
+    if (top < 0) {
+      scrollBy({ top, behavior: 'instant' });
+    }
 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;

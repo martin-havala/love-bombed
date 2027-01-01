@@ -205,6 +205,38 @@ describe('ChecklistComponent', () => {
     expect(shown()).toEqual(byRisk);
   });
 
+  it('should show and hide all examples at once', () => {
+    const examples = () =>
+      fixture.nativeElement.querySelectorAll('blockquote').length;
+    const toggle = fixture.nativeElement.querySelector('.controls > button');
+    expect(examples()).toBe(0);
+    toggle.click();
+    fixture.detectChanges();
+    expect(examples()).toBeGreaterThanOrEqual(component.items().length);
+    toggle.click();
+    fixture.detectChanges();
+    expect(examples()).toBe(0);
+  });
+
+  it('should remember the order and shown examples', () => {
+    const buttons = fixture.nativeElement.querySelectorAll('.controls button');
+    tick('switchApp');
+    for (const button of buttons) button.click(); // risk, category, ticked first, examples
+
+    TestBed.resetTestingModule();
+    fixture = TestBed.createComponent(ChecklistComponent);
+    fixture.detectChanges();
+    expect(shown().slice(0, 3)).toEqual([
+      'switchApp',
+      'moneyRequest',
+      'deepestLove',
+    ]);
+    expect(fixture.nativeElement.querySelector('blockquote')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelectorAll('[aria-pressed=true]').length
+    ).toBe(3);
+  });
+
   it('should split the score by category', () => {
     tick('avoidsVideoCalls');
     tick('storyChanges');

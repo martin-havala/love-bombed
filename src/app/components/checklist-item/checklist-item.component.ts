@@ -35,6 +35,7 @@ function lastWeek() {
 export class ChecklistItemComponent {
   @Input({ required: true }) item!: ChecklistItem;
   @Input({ required: true }) showDiary = false;
+  @Input() showExamples = true;
 
   storage = inject(StorageService);
   lockedHint = $localize`Stays ticked while it has entries`;

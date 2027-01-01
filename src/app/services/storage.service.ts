@@ -1,20 +1,25 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { getChecklistItems } from '../constants/checklist-item';
 import { getPartsOfDay } from '../constants/part-of-day';
-import { ChecklistItem, DiaryItem } from '../models/model';
+import { ChecklistItem, DiaryItem, ViewSettings } from '../models/model';
 
 const STORAGE_KEY = 'love-bombed';
 
 interface StoredState {
   checked: ChecklistItem['id'][];
   diary: DiaryItem[];
+  view: ViewSettings;
 }
 
 const partIndex = (item: DiaryItem) =>
   getPartsOfDay().findIndex((part) => part.id === item.partOfDay);
 
 function load(): StoredState {
-  const empty = { checked: [], diary: [] };
+  const empty = {
+    checked: [],
+    diary: [],
+    view: { byCategory: false, tickedFirst: false, showExamples: false },
+  };
   try {
     return { ...empty, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
   } catch {
@@ -48,6 +53,7 @@ export class StorageService {
         partIndex(a) - partIndex(b)
     )
   );
+  view = computed(() => this.state().view);
   saveFailed = signal(false);
 
   constructor() {
@@ -72,6 +78,10 @@ export class StorageService {
       ...this.state(),
       diary: this.state().diary.filter((other) => other !== item),
     });
+  }
+
+  setView(change: Partial<ViewSettings>) {
+    this.save({ ...this.state(), view: { ...this.view(), ...change } });
   }
 
   private save(state: StoredState) {

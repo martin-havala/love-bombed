@@ -17,6 +17,7 @@ describe('ChecklistItemComponent', () => {
       id: 'test',
       category: 'honesty',
       title: 'Test',
+      example: ['Hi', 'Who are you?', 'A prince'],
       weight: 1,
       points: 1,
       checked: false,
@@ -87,6 +88,13 @@ describe('ChecklistItemComponent', () => {
       undefined,
       'night',
     ]);
+  });
+
+  it('should show every second example message as your reply', () => {
+    const replies = [...element.querySelectorAll('.reply')];
+    expect(element.querySelectorAll('blockquote').length).toBe(3);
+    expect(replies.length).toBe(1);
+    expect(replies[0].textContent).toContain('Who are you?');
   });
 
   it('should reject an entry without a note', () => {

@@ -4,12 +4,21 @@ export interface ChecklistItem {
   id: string;
   category: Category;
   title: string;
+  /** What such a chat can sound like: their message, your reply, their message… */
+  example: string[];
   hint?: string;
   contemplation?: string;
   weight: number;
   /** Weight plus one for each diary entry. */
   points: number;
   checked: boolean;
+}
+
+/** How the list is shown. */
+export interface ViewSettings {
+  byCategory: boolean;
+  tickedFirst: boolean;
+  showExamples: boolean;
 }
 
 export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';

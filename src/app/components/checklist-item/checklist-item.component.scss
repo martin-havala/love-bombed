@@ -59,6 +59,29 @@
   font-size: 0.875rem;
 }
 
+// Looks like a chat: their messages on the left, your replies on the right.
+blockquote {
+  width: fit-content;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-outline);
+  border-radius: 2px 1rem 1rem;
+  font-size: 0.875rem;
+
+  & + & {
+    margin-top: 0.25rem;
+  }
+  &.reply {
+    margin-left: auto;
+    background: var(--color-field);
+    border-radius: 1rem 2px 1rem 1rem;
+  }
+}
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
 .contemplation {
   color: var(--color-muted);
 }

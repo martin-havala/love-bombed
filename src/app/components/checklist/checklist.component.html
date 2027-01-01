@@ -1,73 +1,98 @@
 <header>
-  <div class="top">
-    <div class="name">love-bombed</div>
-    <span class="score" i18n>Score: {{ score() }}</span>
-  </div>
-  <!-- Not a native <meter>: the browser may not redraw it until it is clicked. -->
-  <div
-    class="meter"
-    role="meter"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    [attr.aria-valuenow]="level()"
-    aria-label="Warning level"
-    i18n-aria-label
-  >
+  <div class="level">
+    <div class="top">
+      <div class="name">love-bombed</div>
+      <span class="score" i18n>Score: {{ score() }}</span>
+    </div>
+    <!-- Not a native <meter>: the browser may not redraw it until it is clicked. -->
     <div
-      class="bar"
-      [class.medium]="score() >= 4"
-      [class.high]="score() >= 10"
-      [style.width.%]="level()"
-    ></div>
+      class="meter"
+      role="meter"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="level()"
+      aria-label="Warning level"
+      i18n-aria-label
+    >
+      <div
+        class="bar"
+        [class.medium]="score() >= 4"
+        [class.high]="score() >= 10"
+        [style.width.%]="level()"
+      ></div>
+    </div>
   </div>
-  <p role="status">{{ verdict() }}</p>
-  @if (saveFailed()) {
-  <p role="alert" i18n>
-    Your browser refused to save this. Your latest changes will be lost when you
-    close the page.
-  </p>
-  }
-  <ul class="categories" aria-label="Points by category" i18n-aria-label>
-    @for (category of categories(); track category.id) {
-    <li [style.--category]="category.color">
-      {{ category.label }}: <b>{{ category.total }}</b>
-      @if (category.entries) { ({{ category.signs }} + {{ category.entries }}) }
-    </li>
+  <!-- On a phone this part scrolls away, the rest stays. -->
+  <div class="details">
+    <p role="status">{{ verdict() }}</p>
+    <ul class="categories" aria-label="Points by category" i18n-aria-label>
+      @for (category of categories(); track category.id) {
+      <li [style.--category]="category.color">
+        {{ category.label }}: <b>{{ category.total }}</b>
+        @if (category.entries) { ({{ category.signs }} + {{ category.entries }}) }
+      </li>
+      }
+    </ul>
+  </div>
+  <div class="controls">
+    @if (saveFailed()) {
+    <p role="alert" i18n>
+      Your browser refused to save this. Your latest changes will be lost when
+      you close the page.
+    </p>
     }
-  </ul>
+    <div class="sort" role="group" aria-label="Sort by" i18n-aria-label>
+      <span aria-hidden="true" i18n>Sort by</span>
+      <button
+        type="button"
+        [attr.aria-pressed]="!byCategory()"
+        (click)="sort(false, !!tickedFirst())"
+        title="Strongest warning signs first"
+        i18n-title
+        i18n
+      >
+        Risk
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="byCategory()"
+        (click)="sort(true, !!tickedFirst())"
+        title="Group the signs by category"
+        i18n-title
+        i18n
+      >
+        Category
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="!!tickedFirst()"
+        (click)="sort(byCategory(), !tickedFirst())"
+        title="Move the signs you ticked to the top"
+        i18n-title
+        i18n
+      >
+        Ticked first
+      </button>
+    </div>
+    <button
+      type="button"
+      [attr.aria-pressed]="showExamples()"
+      (click)="toggleExamples()"
+      title="Show what such messages can sound like"
+      i18n-title
+      i18n
+    >
+      Examples
+    </button>
+  </div>
 </header>
-
-<div class="sort" role="group" aria-label="Sort by" i18n-aria-label>
-  <span aria-hidden="true" i18n>Sort by</span>
-  <button
-    type="button"
-    [attr.aria-pressed]="!byCategory()"
-    (click)="sort(false, !!tickedFirst())"
-    i18n
-  >
-    Risk
-  </button>
-  <button
-    type="button"
-    [attr.aria-pressed]="byCategory()"
-    (click)="sort(true, !!tickedFirst())"
-    i18n
-  >
-    Category
-  </button>
-  <button
-    type="button"
-    class="first"
-    [attr.aria-pressed]="!!tickedFirst()"
-    (click)="sort(byCategory(), !tickedFirst())"
-    i18n
-  >
-    Ticked first
-  </button>
-</div>
 
 <div class="list">
   @for (item of sortedItems(); track item.id) {
-  <app-checklist-item [item]="item" [showDiary]="true" />
+  <app-checklist-item
+    [item]="item"
+    [showDiary]="true"
+    [showExamples]="showExamples()"
+  />
   }
 </div>

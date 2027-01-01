@@ -6,9 +6,18 @@ header {
   position: sticky;
   top: 0;
   z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
   padding: 0.75rem var(--page-padding);
   background: var(--mat-app-background-color);
   border-bottom: 1px solid var(--color-outline);
+
+  .level {
+    width: 100%;
+  }
 
   .top {
     display: flex;
@@ -26,7 +35,7 @@ header {
   }
   .meter {
     height: 0.75rem;
-    margin: 0.4rem 0;
+    margin-top: 0.4rem;
     overflow: hidden;
     background: var(--color-outline);
     border-radius: 99px;
@@ -47,7 +56,34 @@ header {
     margin: 0;
   }
   [role="alert"] {
+    width: 100%;
     color: var(--color-alert);
+  }
+
+  // The header's parts stick on their own, so the details can scroll away in between.
+  @media (max-width: 30rem) {
+    display: contents;
+
+    > * {
+      padding: 0 var(--page-padding);
+      background: var(--mat-app-background-color);
+    }
+    .level,
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .level {
+      box-sizing: border-box;
+      height: 4.25rem;
+      padding-top: 0.75rem;
+    }
+    .controls {
+      top: calc(4.25rem - 1px);
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--color-outline);
+    }
   }
 }
 
@@ -82,20 +118,21 @@ header {
 }
 
 .sort {
+  display: contents;
+}
+.controls {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.25rem;
-  padding: 1rem var(--page-padding) 0;
   color: var(--color-muted);
   font-size: 0.875rem;
 
   span {
     margin-right: 0.25rem;
   }
-  .first {
-    margin-left: 0.5rem;
+  > button {
+    margin-left: 0.75rem;
   }
   button {
     padding: 0.3rem 0.9rem;
@@ -112,6 +149,16 @@ header {
       color: var(--color-on-primary);
       background: var(--color-primary);
       border-color: var(--color-primary);
+    }
+  }
+  @media (max-width: 30rem) {
+    span {
+      display: none;
+    }
+    button {
+      flex: auto;
+      margin: 0;
+      padding-inline: 0.5rem;
     }
   }
 }

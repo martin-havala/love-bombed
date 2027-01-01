@@ -25,7 +25,13 @@
   </div>
   @if (item.contemplation) {
   <p class="contemplation">{{ item.contemplation }}</p>
-  } @if (item.hint) {
+  } @if (showExamples) { @for (message of item.example; track $index; let
+  isReply = $odd) {
+  <blockquote [class.reply]="isReply">
+    @if (isReply) { <span class="sr-only" i18n>You:</span> }
+    “{{ message }}”
+  </blockquote>
+  } } @if (item.hint) {
   <p class="hint">{{ item.hint }}</p>
   } @if (showDiary) { @for (entry of diaryItems; track entry) {
   <app-diary-item [item]="entry" />

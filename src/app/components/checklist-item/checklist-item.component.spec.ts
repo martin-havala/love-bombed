@@ -73,20 +73,30 @@ describe('ChecklistItemComponent', () => {
     );
   });
 
-  it('should save the part of day only when one is selected', () => {
-    const night = element.querySelectorAll<HTMLButtonElement>('.part')[3];
-    night.click();
-    submit('with');
+  it('should save the time only when an hour is selected', () => {
+    const hours = element.querySelectorAll<HTMLButtonElement>('.hours button');
+    expect(hours.length).toBe(24);
+    expect(element.querySelector('.minutes')).toBeNull();
+    hours[9].click();
+    fixture.detectChanges();
+    const minutes =
+      element.querySelectorAll<HTMLButtonElement>('.minutes button');
+    expect(minutes.length).toBe(12);
+    minutes[1].click();
+    submit('with minutes');
+    hours[0].click();
+    submit('hour only');
     expect(element.querySelector('app-diary-item time')?.textContent).toContain(
-      '· Night'
+      '· 00:00'
     );
-    night.click();
-    night.click();
+    hours[22].click();
+    hours[22].click();
     submit('without');
     const entries = fixture.componentInstance.diaryItems;
-    expect(entries.map((entry) => entry.partOfDay)).toEqual([
+    expect(entries.map((entry) => entry.time)).toEqual([
       undefined,
-      'night',
+      '00:00',
+      '09:05',
     ]);
   });
 

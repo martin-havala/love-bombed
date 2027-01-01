@@ -56,15 +56,17 @@ describe('StorageService', () => {
     expect(money().points).toBe(weight + 1);
   });
 
-  it('should sort entries of one day by part of day', () => {
+  it('should sort entries of one day by time', () => {
     const service = new StorageService();
-    service.addDiaryItem({ ...entry('2024-12-28'), partOfDay: 'night' });
-    service.addDiaryItem({ ...entry('2024-12-28'), partOfDay: 'morning' });
-    service.addDiaryItem({ ...entry('2024-12-27'), partOfDay: 'evening' });
-    expect(service.diaryItems().map((item) => item.partOfDay)).toEqual([
-      'evening',
-      'morning',
-      'night',
+    service.addDiaryItem({ ...entry('2024-12-28'), time: '22:05' });
+    service.addDiaryItem({ ...entry('2024-12-28'), time: '09:30' });
+    service.addDiaryItem({ ...entry('2024-12-27'), time: '18:00' });
+    service.addDiaryItem(entry('2024-12-28'));
+    expect(service.diaryItems().map((item) => item.time)).toEqual([
+      '18:00',
+      undefined,
+      '09:30',
+      '22:05',
     ]);
   });
 

@@ -8,8 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { getCategories } from '../../constants/categories';
-import { getPartsOfDay } from '../../constants/part-of-day';
-import { ChecklistItem, PartOfDay } from '../../models/model';
+import { ChecklistItem } from '../../models/model';
 import { StorageService } from '../../services/storage.service';
 import { DiaryItemComponent } from '../diary-item/diary-item.component';
 
@@ -41,8 +40,10 @@ export class ChecklistItemComponent {
   lockedHint = $localize`Stays ticked while it has entries`;
   days = signal(lastWeek());
   date = signal(this.days()[6]);
-  parts = getPartsOfDay();
-  partOfDay = signal<PartOfDay | undefined>(undefined);
+  hours = Array.from({ length: 24 }, (_, i) => `${i}`.padStart(2, '0'));
+  minutes = this.hours.slice(0, 12).map((i) => `${+i * 5}`.padStart(2, '0'));
+  hour = signal<string | undefined>(undefined);
+  minute = signal('00');
   isOlder = computed(() => !this.days().includes(this.date()));
 
   get category() {
@@ -55,14 +56,15 @@ export class ChecklistItemComponent {
       .filter((entry) => entry.itemId === this.item.id);
   }
 
-  togglePart(part: PartOfDay) {
-    this.partOfDay.set(this.partOfDay() === part ? undefined : part);
+  toggleHour(hour: string) {
+    this.hour.set(this.hour() === hour ? undefined : hour);
   }
 
   reset() {
     this.days.set(lastWeek());
     this.date.set(this.days()[6]);
-    this.partOfDay.set(undefined);
+    this.hour.set(undefined);
+    this.minute.set('00');
   }
 
   addEntry(event: Event, entry: HTMLTextAreaElement) {
@@ -73,7 +75,7 @@ export class ChecklistItemComponent {
       itemId: this.item.id,
       note,
       messageDate: this.date(),
-      partOfDay: this.partOfDay(),
+      time: this.hour() && `${this.hour()}:${this.minute()}`,
       creationDate: new Date().toISOString(),
     });
     entry.value = '';

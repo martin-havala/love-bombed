@@ -107,21 +107,16 @@ summary {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
+  container-type: inline-size;
 
   fieldset {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
     gap: 0.25rem;
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
-  }
-  legend {
-    padding: 0 0 0.25rem;
-    color: var(--color-muted);
-    font-size: 0.75rem;
   }
   .days {
     grid-template-columns: repeat(8, 1fr);
@@ -130,8 +125,19 @@ summary {
       grid-template-columns: repeat(4, 1fr);
     }
   }
+  .hours,
+  .minutes {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+  }
+  // 24 in a row only fit a wide card; a narrow one gets two rows of 12.
+  @container (min-width: 27rem) {
+    .hours {
+      grid-template-columns: repeat(24, 1fr);
+    }
+  }
   .day,
-  .part {
+  .tiny {
     position: relative;
     padding: 0.4rem 0;
     color: inherit;
@@ -170,6 +176,11 @@ summary {
       opacity: 0;
       cursor: inherit;
     }
+  }
+  .tiny {
+    padding: 0.2rem 0;
+    font-size: 0.6875rem;
+    border-radius: 4px;
   }
   .entry {
     box-sizing: border-box;

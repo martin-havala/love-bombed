@@ -1,6 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { getChecklistItems } from '../constants/checklist-item';
-import { getPartsOfDay } from '../constants/part-of-day';
 import { ChecklistItem, DiaryItem, ViewSettings } from '../models/model';
 
 const STORAGE_KEY = 'love-bombed';
@@ -10,9 +9,6 @@ interface StoredState {
   diary: DiaryItem[];
   view: ViewSettings;
 }
-
-const partIndex = (item: DiaryItem) =>
-  getPartsOfDay().findIndex((part) => part.id === item.partOfDay);
 
 function load(): StoredState {
   const empty = {
@@ -47,10 +43,10 @@ export class StorageService {
       .sort((a, b) => b.weight - a.weight)
   );
   diaryItems = computed(() =>
-    [...this.state().diary].sort(
-      (a, b) =>
-        a.messageDate.localeCompare(b.messageDate) ||
-        partIndex(a) - partIndex(b)
+    [...this.state().diary].sort((a, b) =>
+      (a.messageDate + (a.time ?? '')).localeCompare(
+        b.messageDate + (b.time ?? '')
+      )
     )
   );
   view = computed(() => this.state().view);

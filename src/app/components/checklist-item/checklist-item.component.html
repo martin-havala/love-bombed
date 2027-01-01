@@ -77,20 +77,34 @@
         </label>
         }
       </fieldset>
-      <fieldset class="parts">
-        <legend i18n>Time of day (optional)</legend>
-        @for (part of parts; track part.id) {
+      <fieldset class="hours" aria-label="Hour (optional)" i18n-aria-label>
+        @for (option of hours; track option) {
         <button
           type="button"
-          class="part"
-          [class.selected]="part.id === partOfDay()"
-          [attr.aria-pressed]="part.id === partOfDay()"
-          (click)="togglePart(part.id)"
+          class="tiny"
+          [class.selected]="option === hour()"
+          [attr.aria-pressed]="option === hour()"
+          (click)="toggleHour(option)"
         >
-          {{ part.label }}
+          {{ option }}
         </button>
         }
       </fieldset>
+      @if (hour() !== undefined) {
+      <fieldset class="minutes" aria-label="Minutes" i18n-aria-label>
+        @for (option of minutes; track option) {
+        <button
+          type="button"
+          class="tiny"
+          [class.selected]="option === minute()"
+          [attr.aria-pressed]="option === minute()"
+          (click)="minute.set(option)"
+        >
+          :{{ option }}
+        </button>
+        }
+      </fieldset>
+      }
       <textarea
         class="entry"
         required

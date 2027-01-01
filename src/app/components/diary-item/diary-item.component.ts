@@ -6,7 +6,6 @@ import {
   Input,
   signal,
 } from '@angular/core';
-import { getPartsOfDay } from '../../constants/part-of-day';
 import { DiaryItem } from '../../models/model';
 import { StorageService } from '../../services/storage.service';
 
@@ -24,11 +23,6 @@ export class DiaryItemComponent {
   confirming = signal(false);
   deleteLabel = $localize`Delete diary entry`;
   cancelLabel = $localize`Keep diary entry`;
-
-  get partOfDay() {
-    return getPartsOfDay().find((part) => part.id === this.item.partOfDay)
-      ?.label;
-  }
 
   remove() {
     this.storage.removeDiaryItem(this.item);

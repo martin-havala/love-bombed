@@ -21,13 +21,12 @@ export interface ViewSettings {
   showExamples: boolean;
 }
 
-export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
-
 export interface DiaryItem {
   note: string;
   creationDate: string;
   /** Local `yyyy-MM-dd`. */
   messageDate: string;
-  partOfDay?: PartOfDay;
+  /** Local `HH:mm`. */
+  time?: string;
   itemId: ChecklistItem['id'];
 }

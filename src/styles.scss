@@ -34,6 +34,10 @@ textarea {
 html {
   // Keeps focused fields from hiding behind the sticky header.
   scroll-padding-top: 10rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
   @include mat.all-component-themes(theme.$dark-theme);
   @include mat.typography-hierarchy(theme.$dark-theme);
   @include mat.elevation-classes();

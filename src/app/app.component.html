@@ -1,1 +1,4 @@
-<router-outlet />
+<app-intro (start)="questionnaire.scrollIntoView()" />
+<main #questionnaire>
+  <router-outlet />
+</main>

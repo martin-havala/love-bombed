@@ -1,0 +1,168 @@
+.stage {
+  background: radial-gradient(circle at 50% 45%, #1d2323, #0a0c0d 70%);
+}
+
+.first,
+.second {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.first h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(#f4f7f8, #8c9599 50%, #4b5357 54%, #c9d1d4);
+  background-clip: text;
+}
+
+.heart {
+  width: min(70vw, 24rem, 46svh);
+  margin: 1.5rem 0;
+  overflow: visible;
+  fill: none;
+  stroke: #e0e3e2;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shard {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mesh {
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+
+.text p,
+.second p {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.text .question {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.second {
+  h2 {
+    max-width: 34rem;
+    margin: 0 0 1rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .privacy {
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+}
+
+button {
+  padding: 0.6rem 1.75rem;
+  color: var(--color-alert);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.start {
+    color: #fff;
+    background: #a3202e;
+    border-color: #a3202e;
+  }
+}
+
+.cue {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 1.5rem;
+}
+
+// Without this the two screens simply follow each other.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro {
+      height: 260svh;
+      view-timeline: --intro;
+      // Ignores the global scroll padding, which would start the animation early.
+      view-timeline-inset: 0px;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+    .first,
+    .second {
+      position: absolute;
+      inset: 0;
+    }
+    .first h1,
+    .text,
+    .shard,
+    .second {
+      animation: fade-out linear both;
+      animation-timeline: --intro;
+      animation-range: contain 5% contain 30%;
+    }
+    .shard {
+      animation-name: shatter;
+      animation-range: contain 8% contain 70%;
+    }
+    .second {
+      animation-name: fade-in;
+      animation-range: contain 27% contain 50%;
+    }
+  }
+}
+
+// Hidden parts must not be clickable or focusable.
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.92;
+  }
+}
+
+// Each shard carries its own direction, spin and size from the template.
+@keyframes shatter {
+  25% {
+    translate: calc(var(--x) * 0.04vmax) calc(var(--y) * 0.04vmax);
+    rotate: calc(var(--turn) * 0.03);
+    scale: 1;
+  }
+  to {
+    translate: calc(var(--x) * 1vmax) calc(var(--y) * 1vmax);
+    rotate: var(--turn);
+    scale: var(--size);
+  }
+}

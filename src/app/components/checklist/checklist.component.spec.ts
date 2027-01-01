@@ -33,12 +33,12 @@ describe('ChecklistComponent', () => {
 
   it('should keep the title and warning level visible while scrolling', () => {
     const header: HTMLElement = fixture.nativeElement.querySelector('header');
-    expect(header.querySelector('h1')?.textContent).toBe('love-bombed');
+    expect(header.querySelector('.name')?.textContent).toBe('love-bombed');
     expect(header.querySelector('.meter')).not.toBeNull();
-    window.scrollTo(0, document.body.scrollHeight);
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
     expect(window.scrollY).toBeGreaterThan(0);
     expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
 
   it('should weigh ticked items', () => {

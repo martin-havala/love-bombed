@@ -7,13 +7,27 @@
     >
     <span i18n>noted {{ item.creationDate | date : "d MMM y, HH:mm" }}</span>
   </div>
-  <button
-    type="button"
-    (click)="remove()"
-    aria-label="Delete diary entry"
-    i18n-aria-label
-  >
-    ×
-  </button>
+  <div class="actions">
+    @if (confirming()) {
+    <span role="status" i18n>Sure?</span>
+    <button
+      type="button"
+      class="confirm"
+      (click)="remove()"
+      aria-label="Yes, delete"
+      i18n-aria-label
+    >
+      ✓
+    </button>
+    }
+    <!-- Stays in place and turns into cancel, so a double click can't delete. -->
+    <button
+      type="button"
+      (click)="confirming.set(!confirming())"
+      [attr.aria-label]="confirming() ? cancelLabel : deleteLabel"
+    >
+      ×
+    </button>
+  </div>
 </div>
 <div class="note">{{ item.note }}</div>

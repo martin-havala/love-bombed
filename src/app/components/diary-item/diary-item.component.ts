@@ -4,6 +4,7 @@ import {
   Component,
   inject,
   Input,
+  signal,
 } from '@angular/core';
 import { getPartsOfDay } from '../../constants/part-of-day';
 import { DiaryItem } from '../../models/model';
@@ -20,6 +21,9 @@ export class DiaryItemComponent {
   @Input({ required: true }) item!: DiaryItem;
 
   private storage = inject(StorageService);
+  confirming = signal(false);
+  deleteLabel = $localize`Delete diary entry`;
+  cancelLabel = $localize`Keep diary entry`;
 
   get partOfDay() {
     return getPartsOfDay().find((part) => part.id === this.item.partOfDay)
@@ -27,8 +31,6 @@ export class DiaryItemComponent {
   }
 
   remove() {
-    if (confirm($localize`Delete this diary entry?`)) {
-      this.storage.removeDiaryItem(this.item);
-    }
+    this.storage.removeDiaryItem(this.item);
   }
 }

@@ -25,8 +25,13 @@
     color: var(--color-muted);
     font-size: 0.75rem;
   }
-  button {
+  .actions {
+    display: flex;
+    align-items: center;
     margin-left: auto;
+    white-space: nowrap;
+  }
+  button {
     width: 1.75rem;
     height: 1.75rem;
     padding: 0;
@@ -37,7 +42,8 @@
     line-height: 1;
     cursor: pointer;
 
-    &:hover {
+    &:hover,
+    &.confirm {
       color: var(--color-alert);
     }
   }

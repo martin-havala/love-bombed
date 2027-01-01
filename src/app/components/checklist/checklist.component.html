@@ -42,7 +42,7 @@
   <button
     type="button"
     [attr.aria-pressed]="!byCategory()"
-    (click)="sort(false)"
+    (click)="sort(false, !!tickedFirst())"
     i18n
   >
     Risk
@@ -50,19 +50,24 @@
   <button
     type="button"
     [attr.aria-pressed]="byCategory()"
-    (click)="sort(true)"
+    (click)="sort(true, !!tickedFirst())"
     i18n
   >
     Category
+  </button>
+  <button
+    type="button"
+    class="first"
+    [attr.aria-pressed]="!!tickedFirst()"
+    (click)="sort(byCategory(), !tickedFirst())"
+    i18n
+  >
+    Ticked first
   </button>
 </div>
 
 <div class="list">
   @for (item of sortedItems(); track item.id) {
-  <app-checklist-item
-    [item]="item"
-    [showDiary]="true"
-    [style.view-transition-name]="item.id"
-  />
+  <app-checklist-item [item]="item" [showDiary]="true" />
   }
 </div>

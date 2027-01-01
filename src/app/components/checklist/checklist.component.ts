@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   inject,
   signal,
 } from '@angular/core';
@@ -19,19 +20,27 @@ import { ChecklistItemComponent } from '../checklist-item/checklist-item.compone
 })
 export class ChecklistComponent {
   private app = inject(ApplicationRef);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private storage = inject(StorageService);
   items = this.storage.checklistItems;
   saveFailed = this.storage.saveFailed;
 
   byCategory = signal(false);
-  /** The items come strongest first, which also holds within each category. */
-  sortedItems = computed(() =>
-    this.byCategory()
+  /** Ids ticked when the order was last chosen, so a card doesn't jump away as you tick it. */
+  tickedFirst = signal<string[] | null>(null);
+  /** The items come strongest first, which also holds within each group. */
+  sortedItems = computed(() => {
+    const items = this.byCategory()
       ? getCategories().flatMap((category) =>
           this.items().filter((item) => item.category === category.id)
         )
-      : this.items()
-  );
+      : this.items();
+    const first = this.tickedFirst() ?? [];
+    return [
+      ...items.filter((item) => first.includes(item.id)),
+      ...items.filter((item) => !first.includes(item.id)),
+    ];
+  });
 
   /** Points of the ticked signs, split into the signs themselves and the entries about them. */
   categories = computed(() =>
@@ -66,18 +75,34 @@ export class ChecklistComponent {
     return $localize`Tick whatever sounds familiar.`;
   });
 
-  sort(byCategory: boolean) {
-    if (
-      !('startViewTransition' in document) ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      this.byCategory.set(byCategory);
+  sort(byCategory: boolean, tickedFirst: boolean) {
+    const cards = [
+      ...this.host.querySelectorAll<HTMLElement>('app-checklist-item'),
+    ];
+    const before = cards.map((card) => card.getBoundingClientRect());
+
+    this.byCategory.set(byCategory);
+    this.tickedFirst.set(
+      tickedFirst
+        ? this.items().filter((item) => item.checked).map((item) => item.id)
+        : null
+    );
+    // Render now, so the new positions can be measured.
+    this.app.tick();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
-    document.startViewTransition(() => {
-      this.byCategory.set(byCategory);
-      // The browser takes the "after" picture right away, so render now.
-      this.app.tick();
+    // Not a view transition: that replaces the whole page, header included, with pictures.
+    cards.forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
+    const after = cards.map((card) => card.getBoundingClientRect());
+    cards.forEach((card, i) => {
+      const x = before[i].left - after[i].left;
+      const y = before[i].top - after[i].top;
+      card.animate(
+        { transform: [`translate(${x}px, ${y}px)`, 'none'] },
+        { duration: 450, easing: 'ease' }
+      );
     });
   }
 }

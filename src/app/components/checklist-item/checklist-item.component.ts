@@ -37,6 +37,7 @@ export class ChecklistItemComponent {
   @Input({ required: true }) showDiary = false;
 
   storage = inject(StorageService);
+  lockedHint = $localize`Stays ticked while it has entries`;
   days = signal(lastWeek());
   date = signal(this.days()[6]);
   parts = getPartsOfDay();

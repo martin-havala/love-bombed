@@ -6,9 +6,17 @@
   border: 1px solid var(--color-outline);
   border-left: 4px solid var(--category);
   border-radius: var(--border-radius);
+  box-shadow: 0 0 0 0 var(--category);
+  transition: border-color 0.4s;
 
   &.checked {
     border-color: var(--category);
+    // A ring spreads and fades when ticked. Not a keyframe animation: that would replay on load and on sorting.
+    box-shadow: 0 0 0 0.75rem transparent;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color 0.4s, box-shadow 0.6s ease-out;
+    }
   }
 }
 
@@ -39,6 +47,7 @@
 .weight {
   color: var(--color-muted);
   font-size: 0.875rem;
+  transition: color 0.4s;
 
   .checked & {
     color: var(--category);

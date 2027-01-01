@@ -20,10 +20,6 @@ body {
   margin: 0;
 }
 
-::view-transition-group(*) {
-  animation-duration: 0.45s;
-}
-
 button,
 input,
 textarea {

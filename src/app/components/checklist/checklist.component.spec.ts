@@ -62,7 +62,11 @@ describe('ChecklistComponent', () => {
     expect(component.score()).toBe(2);
     fixture.detectChanges();
     tick('genericTaste');
-    expect(component.score()).toBe(0);
+    fixture.detectChanges();
+    expect(component.score()).toBe(2);
+    expect(
+      fixture.nativeElement.querySelector('#genericTaste').checked
+    ).toBeTrue();
   });
 
   it('should lower the bar when an entry is removed at a high score', () => {
@@ -144,19 +148,45 @@ describe('ChecklistComponent', () => {
     expect(weights).toEqual([...weights].sort((a, b) => b - a));
   });
 
-  it('should group the signs by category on request, strongest first', () => {
-    const shown = () =>
-      [
-        ...fixture.nativeElement.querySelectorAll('input[type=checkbox]'),
-      ].map((input) => input.id);
-    const byRisk = shown();
-    // The browser would reorder a frame later.
-    const transition = spyOn(document, 'startViewTransition').and.callFake(
-      (update) => {
-        (update as () => void)();
-        return {} as ViewTransition;
-      }
+  const shown = (): string[] =>
+    [...fixture.nativeElement.querySelectorAll('input[type=checkbox]')].map(
+      (input) => input.id
     );
+
+  it('should show ticked signs first on request, but not move them while ticking', () => {
+    const [, category, first] =
+      fixture.nativeElement.querySelectorAll('.sort button');
+    tick('switchApp');
+    tick('genericTaste');
+    first.click();
+    fixture.detectChanges();
+    expect(shown().slice(0, 3)).toEqual([
+      'switchApp',
+      'genericTaste',
+      'moneyRequest',
+    ]);
+
+    const before = shown();
+    tick('deepestLove');
+    fixture.detectChanges();
+    expect(shown()).toEqual(before);
+
+    category.click();
+    fixture.detectChanges();
+    expect(shown().slice(0, 4)).toEqual([
+      'deepestLove',
+      'genericTaste',
+      'switchApp',
+      'moneyRequest',
+    ]);
+
+    first.click();
+    fixture.detectChanges();
+    expect(shown()[0]).toBe('moneyRequest');
+  });
+
+  it('should group the signs by category on request, strongest first', () => {
+    const byRisk = shown();
     const [risk, category] =
       fixture.nativeElement.querySelectorAll('.sort button');
 
@@ -173,7 +203,6 @@ describe('ChecklistComponent', () => {
     risk.click();
     fixture.detectChanges();
     expect(shown()).toEqual(byRisk);
-    expect(transition).toHaveBeenCalledTimes(2);
   });
 
   it('should split the score by category', () => {

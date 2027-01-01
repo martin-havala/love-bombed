@@ -27,11 +27,19 @@ describe('StorageService', () => {
       '2024-12-28',
     ]);
 
-    reloaded.setChecked('moneyRequest', false);
     reloaded.removeDiaryItem(reloaded.diaryItems()[0]);
-    const again = new StorageService();
-    expect(isChecked(again)).toBeFalse();
-    expect(again.diaryItems().length).toBe(1);
+    expect(new StorageService().diaryItems().length).toBe(1);
+  });
+
+  it('should keep a sign ticked while it has entries', () => {
+    const service = new StorageService();
+    service.addDiaryItem(entry('2024-12-28'));
+    service.setChecked('moneyRequest', false);
+    expect(isChecked(service)).toBeTrue();
+    expect(isChecked(new StorageService())).toBeTrue();
+
+    service.removeDiaryItem(service.diaryItems()[0]);
+    expect(isChecked(service)).toBeFalse();
   });
 
   it('should tick a sign and add a point for each diary entry', () => {

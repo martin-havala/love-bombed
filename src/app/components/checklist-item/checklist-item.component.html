@@ -1,3 +1,5 @@
+<!-- Not [disabled]: that would turn the checkbox grey. -->
+@let hasEntries = item.points > item.weight;
 <div
   class="card"
   [class.checked]="item.checked"
@@ -11,6 +13,9 @@
       [id]="item.id"
       [name]="item.id"
       [checked]="item.checked"
+      [attr.aria-disabled]="hasEntries"
+      [title]="hasEntries ? lockedHint : ''"
+      (click)="hasEntries ? $event.preventDefault() : null"
       (change)="storage.setChecked(item.id, checkbox.checked)"
     />
     <label [for]="item.id">{{ item.title }}</label>

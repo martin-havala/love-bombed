@@ -11,12 +11,12 @@ describe('DiaryItemComponent', () => {
     const item = {
       itemId: 'test',
       note: 'note',
-      messageDate: '2024-12-28T10:30',
+      messageDate: '2024-12-28',
       creationDate: '2024-12-29T08:00:00.000Z',
     };
     fixture.componentRef.setInput('item', item);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('28 Dec 2024, 10:30');
+    expect(fixture.nativeElement.textContent).toContain('28 Dec 2024');
 
     const button = fixture.nativeElement.querySelector('button');
     button.click();

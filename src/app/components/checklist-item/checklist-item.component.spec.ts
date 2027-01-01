@@ -27,16 +27,18 @@ describe('ChecklistItemComponent', () => {
 
   afterEach(() => localStorage.removeItem('love-bombed'));
 
-  function submit(date: string, note: string) {
-    element.querySelector<HTMLInputElement>('.date')!.value = date;
+  function submit(note: string) {
     element.querySelector<HTMLTextAreaElement>('.entry')!.value = note;
-    element.querySelector<HTMLButtonElement>('.diary button')!.click();
+    element.querySelector<HTMLButtonElement>('.diary > button')!.click();
     fixture.detectChanges();
   }
 
-  it('should add a diary entry and clear the form', () => {
-    submit('2024-12-28', ' said he is a prince ');
-    expect(element.querySelector('app-diary-item')?.textContent).toContain(
+  it('should add an entry for the picked date and clear the form', () => {
+    const date = element.querySelector<HTMLInputElement>('input[type=date]')!;
+    date.value = '2024-12-28';
+    date.dispatchEvent(new Event('input'));
+    submit(' said he is a prince ');
+    expect(element.querySelector('app-diary-item time')?.textContent).toBe(
       '28 Dec 2024'
     );
     expect(element.querySelector('.note')?.textContent).toBe(
@@ -45,9 +47,49 @@ describe('ChecklistItemComponent', () => {
     expect(element.querySelector<HTMLTextAreaElement>('.entry')!.value).toBe('');
   });
 
-  it('should reject an entry without a date or a note', () => {
-    submit('', 'note');
-    submit('2024-12-28', '   ');
+  it('should save the day tapped in the week strip', () => {
+    const days = element.querySelectorAll<HTMLInputElement>('[type=radio]');
+    expect(days.length).toBe(7);
+    days[5].click();
+    fixture.detectChanges();
+    expect(days[5].checked).toBeTrue();
+    submit('note');
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const saved = fixture.componentInstance.diaryItems[0].messageDate;
+    expect(new Date(`${saved}T00:00`).toDateString()).toBe(
+      yesterday.toDateString()
+    );
+    expect(days[6].checked).toBeTrue();
+  });
+
+  it('should use today unless another date is picked', () => {
+    submit('note');
+    const saved = fixture.componentInstance.diaryItems[0].messageDate;
+    expect(new Date(`${saved}T00:00`).toDateString()).toBe(
+      new Date().toDateString()
+    );
+  });
+
+  it('should save the part of day only when one is selected', () => {
+    const night = element.querySelectorAll<HTMLButtonElement>('.part')[3];
+    night.click();
+    submit('with');
+    expect(element.querySelector('app-diary-item time')?.textContent).toContain(
+      '· Night'
+    );
+    night.click();
+    night.click();
+    submit('without');
+    const entries = fixture.componentInstance.diaryItems;
+    expect(entries.map((entry) => entry.partOfDay)).toEqual([
+      undefined,
+      'night',
+    ]);
+  });
+
+  it('should reject an entry without a note', () => {
+    submit('   ');
     expect(element.querySelector('app-diary-item')).toBeNull();
   });
 });

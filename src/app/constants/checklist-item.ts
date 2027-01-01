@@ -1,7 +1,7 @@
 import { ChecklistItem } from '../models/model';
 
 // Weights are a judgement call, not science: how hard is the sign to explain innocently?
-// 10 = enough on its own, 5 = they may not be who they say, 3-4 = pressure or evasion,
+// 10 = triggers the strongest warning on its own, 5 = they may not be who they say, 3-4 = pressure or evasion,
 // 2 = common in scams but also in real life, 1 = only means something next to other signs.
 export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[] {
   return [

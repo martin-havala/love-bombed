@@ -1,5 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { getChecklistItems } from '../constants/checklist-item';
+import { getPartsOfDay } from '../constants/part-of-day';
 import { ChecklistItem, DiaryItem } from '../models/model';
 
 const STORAGE_KEY = 'love-bombed';
@@ -8,6 +9,9 @@ interface StoredState {
   checked: ChecklistItem['id'][];
   diary: DiaryItem[];
 }
+
+const partIndex = (item: DiaryItem) =>
+  getPartsOfDay().findIndex((part) => part.id === item.partOfDay);
 
 function load(): StoredState {
   const empty = { checked: [], diary: [] };
@@ -35,8 +39,10 @@ export class StorageService {
       .sort((a, b) => b.weight - a.weight)
   );
   diaryItems = computed(() =>
-    [...this.state().diary].sort((a, b) =>
-      a.messageDate.localeCompare(b.messageDate)
+    [...this.state().diary].sort(
+      (a, b) =>
+        a.messageDate.localeCompare(b.messageDate) ||
+        partIndex(a) - partIndex(b)
     )
   );
   saveFailed = signal(false);

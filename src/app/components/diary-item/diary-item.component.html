@@ -1,9 +1,12 @@
 <div class="meta">
-  <time [attr.datetime]="item.messageDate">{{
-    item.messageDate
-      | date : (item.messageDate.includes("T") ? "d MMM y, HH:mm" : "d MMM y")
-  }}</time>
-  <span i18n>noted {{ item.creationDate | date : "d MMM y, HH:mm" }}</span>
+  <div class="when">
+    <time [attr.datetime]="item.messageDate"
+      >{{ item.messageDate | date : "d MMM y" }}@if (partOfDay; as part) { ·
+      {{ part }}
+      }</time
+    >
+    <span i18n>noted {{ item.creationDate | date : "d MMM y, HH:mm" }}</span>
+  </div>
   <button
     type="button"
     (click)="remove()"

@@ -17,14 +17,14 @@ describe('StorageService', () => {
   it('should keep ticks and sorted diary entries after a reload', () => {
     const service = new StorageService();
     service.setChecked('musicTaste', true);
-    service.addDiaryItem(entry('2024-12-28T10:00'));
+    service.addDiaryItem(entry('2024-12-28'));
     service.addDiaryItem(entry('2024-12-27'));
 
     const reloaded = new StorageService();
     expect(isChecked(reloaded)).toBeTrue();
     expect(reloaded.diaryItems().map((item) => item.note)).toEqual([
       '2024-12-27',
-      '2024-12-28T10:00',
+      '2024-12-28',
     ]);
 
     reloaded.setChecked('musicTaste', false);
@@ -46,6 +46,18 @@ describe('StorageService', () => {
 
     service.removeDiaryItem(service.diaryItems()[0]);
     expect(music().points).toBe(weight + 1);
+  });
+
+  it('should sort entries of one day by part of day', () => {
+    const service = new StorageService();
+    service.addDiaryItem({ ...entry('2024-12-28'), partOfDay: 'night' });
+    service.addDiaryItem({ ...entry('2024-12-28'), partOfDay: 'morning' });
+    service.addDiaryItem({ ...entry('2024-12-27'), partOfDay: 'evening' });
+    expect(service.diaryItems().map((item) => item.partOfDay)).toEqual([
+      'evening',
+      'morning',
+      'night',
+    ]);
   });
 
   it('should pick up changes from another tab', () => {

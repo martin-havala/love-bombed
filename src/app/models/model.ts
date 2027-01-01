@@ -9,10 +9,13 @@ export interface ChecklistItem {
   checked: boolean;
 }
 
+export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
+
 export interface DiaryItem {
   note: string;
   creationDate: string;
-  /** Local `yyyy-MM-dd`, with `THH:mm` when the time is known. */
+  /** Local `yyyy-MM-dd`. */
   messageDate: string;
+  partOfDay?: PartOfDay;
   itemId: ChecklistItem['id'];
 }

@@ -23,7 +23,10 @@ export class ChecklistComponent {
     this.items().reduce((sum, item) => sum + (item.checked ? item.points : 0), 0)
   );
 
-  // The limits match low/high/max of the <meter> in the template.
+  // Diary entries make the score unlimited, so the bar (in %) flattens out but never gets stuck at full.
+  level = computed(() => (100 * this.score()) / (this.score() + 5));
+
+  // The limits match the bar colours in the template.
   verdict = computed(() => {
     const score = this.score();
     if (score >= 10) {

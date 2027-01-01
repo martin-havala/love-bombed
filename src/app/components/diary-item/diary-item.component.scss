@@ -12,6 +12,12 @@
   align-items: center;
   gap: 0.75rem;
 
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
   time {
     font-weight: 600;
   }

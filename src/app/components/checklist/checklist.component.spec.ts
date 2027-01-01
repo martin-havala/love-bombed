@@ -34,7 +34,7 @@ describe('ChecklistComponent', () => {
   it('should keep the title and warning level visible while scrolling', () => {
     const header: HTMLElement = fixture.nativeElement.querySelector('header');
     expect(header.querySelector('h1')?.textContent).toBe('love-bombed');
-    expect(header.querySelector('meter')).not.toBeNull();
+    expect(header.querySelector('.meter')).not.toBeNull();
     window.scrollTo(0, document.body.scrollHeight);
     expect(window.scrollY).toBeGreaterThan(0);
     expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
@@ -63,6 +63,28 @@ describe('ChecklistComponent', () => {
     fixture.detectChanges();
     tick('musicTaste');
     expect(component.score()).toBe(0);
+  });
+
+  it('should lower the bar when an entry is removed at a high score', () => {
+    const storage = TestBed.inject(StorageService);
+    const bar: HTMLElement = fixture.nativeElement.querySelector('.bar');
+    for (let day = 10; day < 30; day++) {
+      storage.addDiaryItem({
+        itemId: 'moneyRequest',
+        note: 'note',
+        messageDate: `2024-12-${day}`,
+        creationDate: '2024-12-29T08:00:00.000Z',
+      });
+    }
+    fixture.detectChanges();
+    const before = bar.offsetWidth;
+    expect(before).toBeGreaterThan(0);
+    storage.removeDiaryItem(storage.diaryItems()[0]);
+    fixture.detectChanges();
+    expect(bar.offsetWidth).toBeLessThan(before);
+    expect(fixture.nativeElement.querySelector('.score').textContent).toBe(
+      'Score: 29'
+    );
   });
 
   it('should give the strongest warning for a money request alone', () => {

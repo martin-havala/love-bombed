@@ -1,15 +1,25 @@
 <header>
-  <h1>love-bombed</h1>
-  <meter
-    min="0"
-    max="10"
-    low="3"
-    high="9"
-    optimum="0"
-    [value]="score()"
+  <div class="top">
+    <h1>love-bombed</h1>
+    <span class="score" i18n>Score: {{ score() }}</span>
+  </div>
+  <!-- Not a native <meter>: the browser may not redraw it until it is clicked. -->
+  <div
+    class="meter"
+    role="meter"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="level()"
     aria-label="Warning level"
     i18n-aria-label
-  ></meter>
+  >
+    <div
+      class="bar"
+      [class.medium]="score() >= 4"
+      [class.high]="score() >= 10"
+      [style.width.%]="level()"
+    ></div>
+  </div>
   <p role="status">{{ verdict() }}</p>
   @if (saveFailed()) {
   <p role="alert" i18n>

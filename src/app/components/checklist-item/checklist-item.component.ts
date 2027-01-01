@@ -7,6 +7,7 @@ import {
   Input,
   signal,
 } from '@angular/core';
+import { getCategories } from '../../constants/categories';
 import { getPartsOfDay } from '../../constants/part-of-day';
 import { ChecklistItem, PartOfDay } from '../../models/model';
 import { StorageService } from '../../services/storage.service';
@@ -41,6 +42,10 @@ export class ChecklistItemComponent {
   parts = getPartsOfDay();
   partOfDay = signal<PartOfDay | undefined>(undefined);
   isOlder = computed(() => !this.days().includes(this.date()));
+
+  get category() {
+    return getCategories().find(({ id }) => id === this.item.category)!;
+  }
 
   get diaryItems() {
     return this.storage

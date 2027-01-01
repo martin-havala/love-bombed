@@ -9,6 +9,7 @@
   --color-muted: #bec9c8;
   --color-primary: #83d4d4;
   --color-on-primary: #003737;
+  --color-accent: #c4a5ff;
   --color-alert: #ffb3b2;
   --border-radius: 12px;
   // Centres the content while the header background stays full width.
@@ -17,6 +18,10 @@
 
 body {
   margin: 0;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
 }
 
 button,
@@ -33,7 +38,7 @@ textarea {
 
 html {
   // Keeps focused fields from hiding behind the sticky header.
-  scroll-padding-top: 10rem;
+  scroll-padding-top: 12rem;
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;

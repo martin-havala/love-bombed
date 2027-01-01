@@ -8,6 +8,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
   return [
     {
       id: 'moneyRequest',
+      category: 'interest',
       weight: 10,
       title: $localize`They ask for money, gift cards or crypto.`,
       contemplation: $localize`A sick relative, a frozen account, a ticket to finally meet you, an investment you can't miss. The story changes, the ask doesn't.`,
@@ -15,6 +16,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'avoidsVideoCalls',
+      category: 'authenticity',
       weight: 5,
       title: $localize`They always cancel or avoid video calls.`,
       contemplation: $localize`A broken camera, a bad connection, a secret job. Once is bad luck. Every time is a pattern.`,
@@ -22,6 +24,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'neverAnActualPicture',
+      category: 'authenticity',
       weight: 5,
       title: $localize`They never send an actual picture of themselves.`,
       contemplation: $localize`Being camera-shy is fine. But do you only ever get archive pics, even when you ask for a new one?`,
@@ -29,13 +32,15 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'confirmationLove',
+      category: 'respect',
       weight: 4,
       title: $localize`They are warm when you agree and cold when you don't.`,
       contemplation: $localize`Everybody gets upset sometimes. But does the affection come back only once you do what they want?`,
-      hint: $localize`Say no to something small. Someone who cares may be disappointed, but they stay kind.`,
+      hint: $localize`Say no to something small. Someone who cares may be disappointed, but would usually stay kind.`,
     },
     {
       id: 'securityDrama',
+      category: 'respect',
       weight: 4,
       title: $localize`They get upset when you talk to friends about them.`,
       contemplation: $localize`Wanting some privacy is fine. Wanting you to keep the whole relationship secret is not.`,
@@ -43,6 +48,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'storyChanges',
+      category: 'honesty',
       weight: 4,
       title: $localize`Their story keeps changing.`,
       contemplation: $localize`Everybody mixes up a detail now and then. But do their job, age, family or home town stay the same from week to week?`,
@@ -50,20 +56,23 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'deepestLove',
+      category: 'interest',
       weight: 3,
       title: $localize`They declare deep love before you've even met.`,
       contemplation: $localize`It's nice to hear that somebody loves you, and some people do fall fast. But how well can they know you yet?`,
-      hint: $localize`Ask what they like the most about you. Someone who means it can name things only you would recognise.`,
+      hint: $localize`Ask what they like the most about you. Someone who means it can usually name something only you would recognise.`,
     },
     {
       id: 'deepestLoveRequest',
+      category: 'respect',
       weight: 3,
-      title: $localize`They pressure you to say "I love you" back.`,
+      title: $localize`They push you to say "I love you" back.`,
       contemplation: $localize`Hoping to hear it is human. Sulking, guilt or asking again and again is pressure.`,
-      hint: $localize`Tell them you need more time. Someone with a genuine interest will give it to you.`,
+      hint: $localize`Tell them you need more time. Someone with a genuine interest would wait until you're ready.`,
     },
     {
       id: 'languageChange',
+      category: 'authenticity',
       weight: 3,
       title: $localize`Their language or grammar changes with the time of day.`,
       contemplation: $localize`We all get tired in the evening, and some people use a translator. But does it sometimes feel like you talk to a different person? Sadly, that might be true.`,
@@ -71,6 +80,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'ignoredQuestions',
+      category: 'honesty',
       weight: 3,
       title: $localize`They dodge simple questions about themselves.`,
       contemplation: $localize`Nobody owes you every detail right away. But is there an answer, or does the topic change each time you ask?`,
@@ -78,6 +88,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'promisesCheck',
+      category: 'honesty',
       weight: 3,
       title: $localize`Your plans to meet always fall through.`,
       contemplation: $localize`Life happens and plans change. But is there a new emergency every time, right before you were supposed to meet?`,
@@ -85,13 +96,15 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'switchApp',
+      category: 'respect',
       weight: 2,
       title: $localize`They rush you to another app within the first days.`,
       contemplation: $localize`Moving to a messenger after a while is normal. But dating sites ban reported scammers, and private messengers don't watch. Why the rush?`,
-      hint: $localize`Say you'd like to stay where you are for now. Someone with a genuine interest will be fine with that.`,
+      hint: $localize`Say you'd like to stay where you are for now. Someone with a genuine interest would probably be fine with that.`,
     },
     {
       id: 'superBoast',
+      category: 'honesty',
       weight: 2,
       title: $localize`They keep mentioning wealth or status you can't verify.`,
       contemplation: $localize`Some people are rich or important, and some just like to show off. But does it come up when nobody asked?`,
@@ -99,6 +112,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'genericMessages',
+      category: 'interest',
       weight: 2,
       title: $localize`Their messages could be sent to anyone.`,
       contemplation: $localize`Frequent sweet messages are lovely, and not everybody is a writer. But do they ever pick up something you told them?`,
@@ -106,6 +120,7 @@ export function getChecklistItems(): Omit<ChecklistItem, 'checked' | 'points'>[]
     },
     {
       id: 'genericTaste',
+      category: 'authenticity',
       weight: 1,
       title: $localize`Their tastes look picked to be believable.`,
       contemplation: $localize`Liking popular things is fine. But is everything they share just whatever is trending, as if they had to come up with something probable?`,

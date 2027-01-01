@@ -3,7 +3,7 @@
 A checklist and diary for spotting love-bombing and romance scams. Tick the behaviours you recognise, note down when they happened, and watch the warning level.
 
 - Ticks and diary entries are stored only in this browser (`localStorage`), unencrypted. Clearing the site data deletes them, and anyone using the same browser profile can read them.
-- The warning level is a weighted sum of the ticked items, plus one point for each of their diary entries, up to double the sign's weight. Texts and weights live in `src/app/constants/checklist-item.ts`.
+- The warning level is a weighted sum of the ticked items, plus one point for each of their diary entries. Texts and weights live in `src/app/constants/checklist-item.ts`.
 
 ## Development
 

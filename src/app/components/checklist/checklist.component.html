@@ -27,10 +27,42 @@
     close the page.
   </p>
   }
+  <ul class="categories" aria-label="Points by category" i18n-aria-label>
+    @for (category of categories(); track category.id) {
+    <li [style.--category]="category.color">
+      {{ category.label }}: <b>{{ category.total }}</b>
+      @if (category.entries) { ({{ category.signs }} + {{ category.entries }}) }
+    </li>
+    }
+  </ul>
 </header>
 
+<div class="sort" role="group" aria-label="Sort by" i18n-aria-label>
+  <span aria-hidden="true" i18n>Sort by</span>
+  <button
+    type="button"
+    [attr.aria-pressed]="!byCategory()"
+    (click)="sort(false)"
+    i18n
+  >
+    Risk
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="byCategory()"
+    (click)="sort(true)"
+    i18n
+  >
+    Category
+  </button>
+</div>
+
 <div class="list">
-  @for (item of items(); track item.id) {
-  <app-checklist-item [item]="item" [showDiary]="true" />
+  @for (item of sortedItems(); track item.id) {
+  <app-checklist-item
+    [item]="item"
+    [showDiary]="true"
+    [style.view-transition-name]="item.id"
+  />
   }
 </div>

@@ -78,7 +78,7 @@
 
 button {
   padding: 0.6rem 1.75rem;
-  color: var(--color-alert);
+  color: var(--color-accent);
   background: none;
   border: 1px solid currentColor;
   border-radius: 99px;
@@ -87,8 +87,8 @@ button {
 
   &.start {
     color: #fff;
-    background: #a3202e;
-    border-color: #a3202e;
+    background: #6a3fb0;
+    border-color: #6a3fb0;
   }
 }
 

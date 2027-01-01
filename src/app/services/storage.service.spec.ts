@@ -48,15 +48,6 @@ describe('StorageService', () => {
     expect(money().points).toBe(weight + 1);
   });
 
-  it('should at most double the points of a sign', () => {
-    const service = new StorageService();
-    for (let i = 0; i < 9; i++) {
-      service.addDiaryItem({ ...entry('2024-12-27'), itemId: 'deepestLove' });
-    }
-    const love = service.checklistItems().find((i) => i.id === 'deepestLove')!;
-    expect(love.points).toBe(2 * love.weight);
-  });
-
   it('should sort entries of one day by part of day', () => {
     const service = new StorageService();
     service.addDiaryItem({ ...entry('2024-12-28'), partOfDay: 'night' });

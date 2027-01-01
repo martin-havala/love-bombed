@@ -1,9 +1,12 @@
 import {
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   computed,
   inject,
+  signal,
 } from '@angular/core';
+import { getCategories } from '../../constants/categories';
 import { StorageService } from '../../services/storage.service';
 import { ChecklistItemComponent } from '../checklist-item/checklist-item.component';
 
@@ -15,10 +18,32 @@ import { ChecklistItemComponent } from '../checklist-item/checklist-item.compone
   imports: [ChecklistItemComponent],
 })
 export class ChecklistComponent {
+  private app = inject(ApplicationRef);
   private storage = inject(StorageService);
   items = this.storage.checklistItems;
   saveFailed = this.storage.saveFailed;
 
+  byCategory = signal(false);
+  /** The items come strongest first, which also holds within each category. */
+  sortedItems = computed(() =>
+    this.byCategory()
+      ? getCategories().flatMap((category) =>
+          this.items().filter((item) => item.category === category.id)
+        )
+      : this.items()
+  );
+
+  /** Points of the ticked signs, split into the signs themselves and the entries about them. */
+  categories = computed(() =>
+    getCategories().map((category) => {
+      const ticked = this.items().filter(
+        (item) => item.checked && item.category === category.id
+      );
+      const total = ticked.reduce((sum, item) => sum + item.points, 0);
+      const signs = ticked.reduce((sum, item) => sum + item.weight, 0);
+      return { ...category, total, signs, entries: total - signs };
+    })
+  );
   score = computed(() =>
     this.items().reduce((sum, item) => sum + (item.checked ? item.points : 0), 0)
   );
@@ -40,4 +65,19 @@ export class ChecklistComponent {
     }
     return $localize`Tick whatever sounds familiar.`;
   });
+
+  sort(byCategory: boolean) {
+    if (
+      !('startViewTransition' in document) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      this.byCategory.set(byCategory);
+      return;
+    }
+    document.startViewTransition(() => {
+      this.byCategory.set(byCategory);
+      // The browser takes the "after" picture right away, so render now.
+      this.app.tick();
+    });
+  }
 }

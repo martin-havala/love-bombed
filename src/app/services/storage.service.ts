@@ -32,13 +32,9 @@ export class StorageService {
       .map((item) => ({
         ...item,
         checked: this.state().checked.includes(item.id),
-        // Repeats at most double a sign, so one repeated minor sign can't raise the top alarm.
         points:
           item.weight +
-          Math.min(
-            item.weight,
-            this.state().diary.filter((entry) => entry.itemId === item.id).length
-          ),
+          this.state().diary.filter((entry) => entry.itemId === item.id).length,
       }))
       .sort((a, b) => b.weight - a.weight)
   );

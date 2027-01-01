@@ -15,6 +15,7 @@ describe('ChecklistItemComponent', () => {
     fixture = TestBed.createComponent(ChecklistItemComponent);
     fixture.componentRef.setInput('item', {
       id: 'test',
+      category: 'honesty',
       title: 'Test',
       weight: 1,
       points: 1,

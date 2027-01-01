@@ -11,3 +11,5 @@ A checklist and diary for spotting love-bombing and romance scams. Tick the beha
 - `npm run build` – production build in `dist/`
 - `npm test` – unit tests
 - `npm run lint` – linter
+
+Every push to `master` publishes the app to GitHub Pages (`.github/workflows/pages.yml`).
